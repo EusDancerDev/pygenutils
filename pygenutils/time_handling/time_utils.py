@@ -21,7 +21,7 @@ import pandas as pd
 # Import project modules #
 #------------------------#
 
-from filewise.general.introspection_utils import get_type_str
+from paramlib.introspection_utils import get_type_str
 
 #------------------#
 # Define functions #

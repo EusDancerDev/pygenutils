@@ -5,10 +5,12 @@
 # Import project modules #
 #------------------------#
 
-from filewise.general.introspection_utils import get_caller_args
-from paramlib.global_parameters import sets_operation_list
+from paramlib.introspection_utils import get_caller_args
+from paramlib.global_parameters import SET_OPERATIONS
 from pygenutils.arrays_and_lists.data_manipulation import flatten_list
 from pygenutils.strings.string_handler import find_substring_index
+
+sets_operation_list = [*SET_OPERATIONS, "cartesian_product"]
 
 #-------------------------#
 # Define custom functions #
@@ -87,7 +89,7 @@ def sets_operator(array_of_sets1,
         finite_set2 = FiniteSet(*array_of_sets2) if array_of_sets2 is not None else None
 
         # Call appropriate operation from the dictionary
-        if operator == sets_operation_list[-1]:
+        if operator == "cartesian_product":
             return set(FiniteSet(*[x*y for x in finite_set1 for y in finite_set1]))
         else:
             return SYMPY_OPERATION_DICT[operator](finite_set1, finite_set2)

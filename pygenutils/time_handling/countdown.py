@@ -144,12 +144,14 @@ TIME_STR_PARTS_FMTS = [
 # Program progression #
 #---------------------#
 
-# Ask for the datetime input #
-DATETIME_STR = input("Introduce any time: ")
-DT_FMT_STR = input("Introduce the formatting string without quotes: ")
+def main():
+    datetime_str = input("Introduce any time: ")
+    dt_fmt_str = input("Introduce the formatting string without quotes: ")
+    try:
+        __countdown(datetime_str, dt_fmt_str)
+    except KeyboardInterrupt:
+        print("\nCountdown stopped.")
 
-# Start the countdown #
-try:
-    __countdown(DATETIME_STR, DT_FMT_STR)
-except KeyboardInterrupt:
-    print("\nCountdown stopped.")
+
+if __name__ == "__main__":
+    main()

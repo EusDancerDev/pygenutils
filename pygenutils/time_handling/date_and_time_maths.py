@@ -19,16 +19,13 @@ import pandas as pd
 # Import project modules #
 #------------------------#
 
-from filewise.general.introspection_utils import get_caller_args, get_type_str
+from paramlib.introspection_utils import get_caller_args, get_type_str
 from pygenutils.arrays_and_lists.data_manipulation import flatten_list
 from pygenutils.arrays_and_lists.patterns import select_elements
 from pygenutils.strings.text_formatters import format_string, print_format_string
 from pygenutils.strings.string_handler import find_substring_index
-from pygenutils.time_handling.time_formatters import (
-    datetime_obj_converter,
-    parse_float_dt,
-    parse_dt_string
-)
+from pygenutils.time_handling.time_formatters import parse_dt_string, parse_float_dt
+from pygenutils.time_handling.time_utils import datetime_obj_converter
 
 #------------------#
 # Define functions #

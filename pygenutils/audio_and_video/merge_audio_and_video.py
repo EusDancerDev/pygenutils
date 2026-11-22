@@ -13,7 +13,6 @@ but keep in mind that the module is designed to work with absolute paths.
 # Import project modules #
 #------------------------#
 
-from filewise.file_operations.path_utils import find_files
 from pygenutils.audio_and_video.audio_and_video_manipulation import merge_media_files
 
 #-------------------#
@@ -42,22 +41,6 @@ SEARCH_PATH = "(default_search_path)"
 
 # Set common keyword arguments #
 COMMON_KWARGS = dict(search_path=SEARCH_PATH, match_type="glob_left")
-
-# Find target audio and video files #
-INPUT_AUDIO_FILE_LIST = find_files(AUDIO_FILE_PATTERN, **COMMON_KWARGS)
-INPUT_VIDEO_FILE_LIST = find_files(VIDEO_FILE_PATTERN, **COMMON_KWARGS)
-
-# Output media #
-#--------------#
-
-# Name output file names manually #
-"""Taking into account the names of the files, the simplest way to rename them is by removing the item type"""
-
-OUTPUT_FILE_NAME_LIST = [
-    f"{input_audio_file.split(AUDIO_DELIMITER)[0][:-1]}.{VIDEO_EXTENSION}"
-    for input_audio_file in INPUT_AUDIO_FILE_LIST
-]
-# OUTPUT_FILE_NAME_LIST = None
 
 # Zero-padding and bitrate fractions #
 #-------------------------------------#
@@ -98,19 +81,32 @@ SHELL = True
 # Program operation #
 #-------------------#
 
-merge_media_files(
-    INPUT_AUDIO_FILE_LIST,
-    INPUT_VIDEO_FILE_LIST,
-    output_file_list=OUTPUT_FILE_NAME_LIST,
-    zero_padding=ZERO_PADDING,
-    audio_bitrate_fraction=AUDIO_BITRATE_FRACTION,
-    video_bitrate_fraction=VIDEO_BITRATE_FRACTION,
-    video_codec=VIDEO_CODEC,
-    audio_codec=AUDIO_CODEC,
-    preset=PRESET,
-    overwrite=OVERWRITE,
-    capture_output=CAPTURE_OUTPUT,
-    return_output_name=RETURN_OUTPUT_NAME,
-    encoding=ENCODING,
-    shell=SHELL
-)
+def main():
+    from filewise.file_operations.path_utils import find_files
+
+    input_audio_file_list = find_files(AUDIO_FILE_PATTERN, **COMMON_KWARGS)
+    input_video_file_list = find_files(VIDEO_FILE_PATTERN, **COMMON_KWARGS)
+    output_file_name_list = [
+        f"{input_audio_file.split(AUDIO_DELIMITER)[0][:-1]}.{VIDEO_EXTENSION}"
+        for input_audio_file in input_audio_file_list
+    ]
+    merge_media_files(
+        input_audio_file_list,
+        input_video_file_list,
+        output_file_list=output_file_name_list,
+        zero_padding=ZERO_PADDING,
+        audio_bitrate_fraction=AUDIO_BITRATE_FRACTION,
+        video_bitrate_fraction=VIDEO_BITRATE_FRACTION,
+        video_codec=VIDEO_CODEC,
+        audio_codec=AUDIO_CODEC,
+        preset=PRESET,
+        overwrite=OVERWRITE,
+        capture_output=CAPTURE_OUTPUT,
+        return_output_name=RETURN_OUTPUT_NAME,
+        encoding=ENCODING,
+        shell=SHELL,
+    )
+
+
+if __name__ == "__main__":
+    main()

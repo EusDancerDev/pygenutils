@@ -85,7 +85,8 @@ SHELL = True
 # Program progression #
 #---------------------#
 
-cut_media_files(
+def main():
+    cut_media_files(
     MEDIA_INPUT,
     START_TIME_LIST,
     END_TIME_LIST,
@@ -100,5 +101,9 @@ cut_media_files(
     capture_output=CAPTURE_OUTPUT,
     return_output_name=RETURN_OUTPUT_NAME,
     encoding=ENCODING,
-    shell=SHELL
-)
+        shell=SHELL,
+    )
+
+
+if __name__ == "__main__":
+    main()

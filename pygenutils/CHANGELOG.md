@@ -4,6 +4,45 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## [17.2.1] - 2026-11-22
+
+### Changed (17.2.1)
+
+#### **Installation** (changing; 17.2.1)
+
+- **Install docs:** document a normal `pip install` of the local checkout in **`README.md`** and **`requirements-dev.txt`**. The instructions no longer use an editable install.
+- **Version:** release **17.2.1** recorded in **`pyproject.toml`**, **`pygenutils/__init__.py`**, and **`recipe/meta.yaml`**.
+
+---
+
+## [17.2.0] - 2026-11-22
+
+### Changed (17.2.0)
+
+#### **Breaking** (dependencies; 17.2.0)
+
+- **`filewise`:** remove it from the required dependencies in **`pyproject.toml`**, **`requirements.txt`**, **`requirements-dev.txt`**, and **`recipe/post-link.sh`**. Introspection now comes from **`paramlib.introspection_utils`**.
+- **`standardise_calendar`:** import **`save2csv`** / **`save2excel`** only when a new file is actually saved. Interpolation still imports **statflow** only when an interpolation method is given.
+- **`merge_audio_and_video`**, **`merge_audio_or_video`**, **`trim_media`**, and **`countdown`:** stop running while the module is imported. Call **`main()`**.
+
+#### **Package Dependencies** (changing; 17.2.0)
+
+- **`paramlib`:** raise the minimum to **`>=3.6.0`** in **`pyproject.toml`**, **`requirements.txt`**, and **`recipe/post-link.sh`**.
+- **`intervaltree`:** require **`>=3.1.0`**, which **`sets_and_intervals.interval_handler`** imports.
+- **Version:** release **17.2.0** recorded in **`pyproject.toml`**, **`pygenutils/__init__.py`**, and **`recipe/meta.yaml`**.
+
+### Fixed (17.2.0)
+
+#### **Imports** (fixing; 17.2.0)
+
+- **`interval_handler`:** import **`get_caller_args`** from **`paramlib.introspection_utils`**. The old module **`filewise.instrospection_utils`** does not exist. Validate operators against **`SET_OPERATIONS`**.
+- **`sets_handler`:** validate operators against **`SET_OPERATIONS`**, plus **`cartesian_product`**, instead of the missing **`sets_operation_list`**.
+- **`dict_operators`:** import **`sort_object_of_dictionaries`** from **`dict_handler`**. The name **`sort_dictionary_by_keys`** is not defined.
+- **`bitwise_operators`:** import **`base2bin`** and **`bin2dec`** from **`number_bases.base_converters`**.
+- **`date_and_time_maths`:** import **`datetime_obj_converter`** from **`time_utils`**.
+
+---
+
 ## [17.1.1] - 2026-04-02
 
 ### Fixed (17.1.1)

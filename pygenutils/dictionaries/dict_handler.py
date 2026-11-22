@@ -5,7 +5,7 @@
 # Import project modules #
 #------------------------#
 
-from filewise.general.introspection_utils import get_type_str
+from paramlib.introspection_utils import get_type_str
 from pygenutils.arrays_and_lists.data_manipulation import flatten_list
 
 #------------------#

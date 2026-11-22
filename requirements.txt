@@ -4,8 +4,8 @@ numpy>=2.2.3
 pandas>=2.2.3
 
 # Interdependent packages (NumPy/Pandas 2.2.3+ stack)
-filewise>=3.14.0
-paramlib>=3.5.0
+intervaltree>=3.1.0
+paramlib>=3.6.0
 
 # Optional: NetCDF / climarraykit features in time_handling (pip install 'pygenutils[climate]')
 # climarraykit>=0.2.1

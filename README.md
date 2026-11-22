@@ -92,10 +92,10 @@ git clone https://github.com/EusDancerDev/pygenutils.git
 cd pygenutils
 
 # Install with development dependencies (includes latest Git versions)
-pip install -e .[dev]
+pip install .[dev]
 ```
 
-**Note**: The `-e` flag installs the package in "editable" mode. The `[dev]` extra includes development tools **and** `climarraykit` so time-handling tests and NetCDF code paths work without a separate `[climate]` install.
+**Note**: The `[dev]` extra includes development tools **and** `climarraykit` so time-handling tests and NetCDF code paths work without a separate `[climate]` install.
 
 #### Alternative Setup (Explicit Git Dependencies)
 
@@ -109,11 +109,11 @@ cd pygenutils
 # Install development dependencies from requirements-dev.txt
 pip install -r requirements-dev.txt
 
-# Install in editable mode (add [climate] if you skip Git climarraykit and need NetCDF features)
-pip install -e .[dev]
+# Install the local checkout (add [climate] if you skip Git climarraykit and need NetCDF features)
+pip install .[dev]
 ```
 
-This approach gives you Git checkouts of **filewise**, **climarraykit**, and **paramlib** plus pinned scientific stack; use **`pip install -e .[dev]`** so editable **pygenutils** matches **`pyproject.toml`** (including dev + climarraykit).
+This approach gives you Git checkouts of **filewise**, **climarraykit**, and **paramlib** plus pinned scientific stack; use **`pip install .[dev]`** so the local **pygenutils** matches **`pyproject.toml`** (including dev + climarraykit).
 
 #### Development with Optional Dependencies
 
@@ -121,11 +121,11 @@ For full development capabilities, including testing and linting:
 
 ```bash
 # Install with development dependencies
-pip install -e ".[dev]"
+pip install ".[dev]"
 
 # Or install specific optional dependencies
-pip install -e ".[climate]"   # climarraykit / NetCDF-related time_handling
-pip install -e ".[xarray]"    # xarray only (optional; [climate] is usually preferred)
+pip install ".[climate]"   # climarraykit / NetCDF-related time_handling
+pip install ".[xarray]"    # xarray only (optional; [climate] is usually preferred)
 ```
 
 ### For Multiple Package Development
@@ -139,11 +139,11 @@ git clone https://github.com/EusDancerDev/filewise.git
 git clone https://github.com/EusDancerDev/climarraykit.git
 git clone https://github.com/EusDancerDev/paramlib.git
 
-# Install each in editable mode (order: dependencies first)
-pip install -e ./filewise
-pip install -e ./paramlib
-pip install -e ./climarraykit
-pip install -e ./pygenutils[dev]
+# Install each from its local checkout (order: dependencies first)
+pip install ./filewise
+pip install ./paramlib
+pip install ./climarraykit
+pip install ./pygenutils[dev]
 ```
 
 ### Troubleshooting
@@ -151,7 +151,7 @@ pip install -e ./pygenutils[dev]
 If you encounter import errors after cloning:
 
 1. **For regular users**: Run `pip install pygenutils` (core dependencies) or `pip install 'pygenutils[climate]'` for NetCDF/climarraykit features
-2. **For developers**: Run `pip install -e .[dev]` (includes dev tools and climarraykit)
+2. **For developers**: Run `pip install .[dev]` (includes dev tools and climarraykit)
 3. **Verify Python environment**: Make sure you're using a compatible Python version (3.10+)
 
 ### Verify Installation
@@ -172,7 +172,7 @@ try:
 except ImportError as e:
     print(f"❌ Import error: {e}")
     print("💡 For regular users: pip install pygenutils  # add [climate] for NetCDF features")
-    print("💡 For developers: pip install -e .[dev]")
+    print("💡 For developers: pip install .[dev]")
 ```
 
 ### Implementation Notes
@@ -180,7 +180,7 @@ except ImportError as e:
 - **Core PyPI dependencies**: **more_itertools**, **numpy**, **pandas**, **filewise**, **paramlib**.
 - **Optional `[climate]`**: **climarraykit** (pulls **xarray**) for NetCDF-related helpers in `time_handling`.
 - **Optional `[dev]`**: development tools plus **climarraykit** for a full local test stack.
-- **Git-based `requirements-dev.txt`**: optional bleeding-edge **filewise**, **climarraykit**, **paramlib** before `pip install -e .[dev]`.
+- **Git-based `requirements-dev.txt`**: optional bleeding-edge **filewise**, **climarraykit**, **paramlib** before `pip install .[dev]`.
 
 ### Package Structure
 

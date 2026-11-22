@@ -15,8 +15,7 @@ import pandas as pd
 # Import project modules #
 #------------------------#
 
-from filewise.general.introspection_utils import get_type_str
-from filewise.pandas_utils.pandas_obj_handler import save2csv, save2excel
+from paramlib.introspection_utils import get_type_str
 from pygenutils.arrays_and_lists.data_manipulation import flatten_list
 from pygenutils.arrays_and_lists.patterns import unique_type_objects
 from pygenutils.strings.string_handler import modify_obj_specs
@@ -155,6 +154,8 @@ def standardise_calendar(obj,
         
             # Save as CSV or Excel if needed
             if save_as_new_obj:
+                from filewise.pandas_utils.pandas_obj_handler import save2csv, save2excel
+
                 obj2change = "name_noext"
                 str2add = "_std_calendar"
                 saving_file_name = modify_obj_specs(fp, obj2change, new_obj=None, str2add=str2add)

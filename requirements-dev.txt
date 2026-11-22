@@ -2,11 +2,10 @@
 # ---------------------------------------------------------------------------
 # Typical workflow:
 #   1. pip install -r requirements-dev.txt   # optional: Git siblings + dev deps
-#   2. pip install -e .[dev]                 # editable install with climarraykit + dev tools
+#   2. pip install .[dev]                    # local install with climarraykit + dev tools
 # ---------------------------------------------------------------------------
 
 # Interdependent packages — Git (optional; latest main from source)
-filewise @ git+https://github.com/EusDancerDev/filewise.git
 climarraykit @ git+https://github.com/EusDancerDev/climarraykit.git
 paramlib @ git+https://github.com/EusDancerDev/paramlib.git
 
@@ -15,8 +14,8 @@ more_itertools>=10.0.0
 numpy>=2.2.3
 pandas>=2.2.3
 
-# [project.optional-dependencies] dev includes climarraykit; use `pip install -e .[dev]`
-# or uncomment for a flat install without editable pygenutils:
+# [project.optional-dependencies] dev includes climarraykit; use `pip install .[dev]`
+# or uncomment for a flat install of pygenutils from PyPI:
 # climarraykit>=0.2.1
 
 # Optional extras (uncomment for local testing without full extras)

@@ -27,7 +27,7 @@ purpose.
 # Import project modules #
 #------------------------#
 
-from pygenutils.numeral_systems.base_converters import base2bin, bin2dec
+from pygenutils.number_bases.base_converters import base2bin, bin2dec
 
 #-------------------------#
 # Define custom functions #

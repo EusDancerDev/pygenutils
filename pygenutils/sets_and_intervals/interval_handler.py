@@ -13,8 +13,8 @@ import pandas as pd
 # Import project modules #
 #------------------------#
 
-from filewise.instrospection_utils import get_caller_args
-from paramlib.global_parameters import INTERVALS_OPERATION_LIST
+from paramlib.introspection_utils import get_caller_args
+from paramlib.global_parameters import SET_OPERATIONS as INTERVALS_OPERATION_LIST
 from pygenutils.arrays_and_lists.data_manipulation import flatten_list
 from pygenutils.strings.string_handler import find_substring_index
 

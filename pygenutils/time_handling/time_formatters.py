@@ -18,7 +18,7 @@ from dateutil.parser import parse
 # Import project modules #
 #------------------------#
 
-from filewise.general.introspection_utils import get_func_name, get_type_str
+from paramlib.introspection_utils import get_func_name, get_type_str
 from paramlib.global_parameters import (
     NUMPY_DATE_UNIT_LIST,
     PANDAS_DATE_UNIT_LIST,

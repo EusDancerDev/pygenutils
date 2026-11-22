@@ -13,7 +13,7 @@ from functools import reduce
 
 from paramlib.global_parameters import BASIC_ARITHMETIC_OPERATORS
 from pygenutils.arrays_and_lists.data_manipulation import flatten_list
-from pygenutils.dictionaries.dict_handler import sort_dictionary_by_keys
+from pygenutils.dictionaries.dict_handler import sort_object_of_dictionaries as sort_dictionary_by_keys
 
 #------------------#
 # Define functions #

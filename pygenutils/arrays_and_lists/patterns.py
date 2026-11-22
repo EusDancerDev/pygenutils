@@ -15,7 +15,7 @@ from pandas import Series
 # Import project modules #
 #------------------------#
 
-from filewise.general.introspection_utils import get_type_str, get_caller_args
+from paramlib.introspection_utils import get_type_str, get_caller_args
 from pygenutils.arrays_and_lists.data_manipulation import flatten_list, sort_1d_basic
 from pygenutils.strings.string_handler import find_substring_index
 

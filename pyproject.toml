@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pygenutils"
-version = "17.1.1"
+version = "17.2.1"
 license = {file = "LICENSE"}
 description = "A comprehensive Python utility library for general-purpose and specialised tasks"
 keywords = ["utilities", "python", "general-purpose", "file handling", "string processing"]
@@ -29,8 +29,8 @@ dependencies = [
     "more_itertools>=10.0.0",
     "numpy>=2.2.3",
     "pandas>=2.2.3",
-    "filewise>=3.14.0",
-    "paramlib>=3.5.0",
+    "intervaltree>=3.1.0",
+    "paramlib>=3.6.0",
 ]
 
 [project.optional-dependencies]

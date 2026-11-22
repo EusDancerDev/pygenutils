@@ -11,7 +11,7 @@ import os
 # Import project modules #
 #------------------------#
 
-from filewise.general.introspection_utils import get_caller_args
+from paramlib.introspection_utils import get_caller_args
 from pygenutils.arrays_and_lists.data_manipulation import flatten_list
 from pygenutils.operative_systems.os_operations import run_system_command, exit_info
 from pygenutils.time_handling.time_formatters import parse_dt_string

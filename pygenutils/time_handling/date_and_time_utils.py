@@ -21,7 +21,7 @@ import pandas as pd
 # Import project modules #
 #------------------------#
 
-from filewise.general.introspection_utils import get_caller_args, get_type_str
+from paramlib.introspection_utils import get_caller_args, get_type_str
 from pygenutils.arrays_and_lists.data_manipulation import flatten_list
 from pygenutils.strings.string_handler import find_substring_index
 from pygenutils.strings.text_formatters import format_string, print_format_string
