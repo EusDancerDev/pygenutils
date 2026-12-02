@@ -4,6 +4,37 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## [17.2.2] - 2026-12-02
+
+### Fixed (17.2.2)
+
+#### **Audio and video** (fixing; 17.2.2)
+
+- **`merge_media_files`:** `None` and `"copy"` stream-copy. A bitrate or a preset is applied only when that stream is re-encoded. The command maps the video stream from the video input and the audio stream from the audio input. Every pair is attempted, then one error lists the pairs ffmpeg rejected.
+- **`merge_individual_media_files`:** concatenate from a temporary list file, and delete that file afterwards. An output name that already has a media extension does not gain a second `.mp4`.
+- **`cut_media_files`:** accept `%H:%M:%S` and `%H:%M:%S.%f`. The media, start, and end lists must be the same length.
+- **Captured ffmpeg output** is not printed when the exit code is 0.
+
+#### **Timing** (fixing; 17.2.2)
+
+- **`snippet_exec_timer`:** time the statement itself, using the caller's global namespace. `decimal_places` defaults to 6, and `None` leaves the full precision. A formatted result is scaled to s, ms, µs, or ns.
+- **`program_exec_timer`:** `"stop"` before `"start"` raises `RuntimeError`. An arbitrary duration no longer requires a clock format string.
+
+#### **Number bases** (fixing; 17.2.2)
+
+- **`dec2bin_basic(0)`** returns `"0"`. A negative input is rejected.
+
+### Changed (17.2.2)
+
+#### **Installation** (changing; 17.2.2)
+
+- **Why `pip install -e` was urged:** a neighbouring clone is not importable merely because it sits beside the others and contains `__init__.py`. A normal copy into `site-packages` was, at that time, also failing to resolve modules (the note named `filewise.general`). Editable mode linked the live trees, so later edits were what the other packages imported.
+- **What the renewed layout does not fix:** moving introspection into **paramlib** and breaking the **pygenutils**–**filewise** cycle makes a normal `pip install` of the checkout import successfully. An uninstalled sibling is still invisible to Python, and a non-editable install still freezes the source until the next install. Editable mode was the live link. It was never a substitute for a sound layout, and the sound layout does not by itself keep later edits visible.
+- **`recipe/post-link.sh`:** the script is executable.
+- **Version:** release **17.2.2** recorded in **`pyproject.toml`**, **`pygenutils/__init__.py`**, and **`recipe/meta.yaml`**.
+
+---
+
 ## [17.2.1] - 2026-11-22
 
 ### Changed (17.2.1)

@@ -5,6 +5,7 @@
 # Import modules #
 #----------------#
 
+import inspect
 import os
 import time
 import timeit
@@ -15,8 +16,6 @@ from numpy import round as np_round
 # Import project modules #
 #------------------------#
 
-from paramlib.introspection_utils import get_caller_args
-from pygenutils.strings.string_handler import find_substring_index
 from pygenutils.strings.text_formatters import format_string, print_format_string
 from pygenutils.time_handling.time_formatters import parse_float_dt
 
@@ -76,146 +75,175 @@ def _validate_precision(frac_precision, min_prec=0, max_prec=9):
 
 def program_exec_timer(mode, module="time", frac_precision=3):
     """
-    General purpose method that measures and returns the execution time
-    of a code snippet based on the specified module.
+    Measure a block of the running program.
+
+    Call it with ``mode="start"`` before the block and ``mode="stop"`` after
+    the block. This does not time a source string. Use
+    :func:`snippet_exec_timer` for that.
 
     Parameters
     ----------
     mode : {"start", "stop"}
-        Mode to start or stop the timer.
+        Start the clock, or stop it and return the elapsed time.
     module : {"os", "time", "timeit"}, optional
-        Module to use for timing. Default is "time".
-    frac_precision : int | None
-        Precision of the fractional seconds (range 0-6).
+        Clock to use. Default is ``"time"``.
+    frac_precision : int or None, optional
+        Digits after the decimal point, from 0 to 6. ``None`` keeps the
+        value returned by the clock. Default is 3.
 
     Returns
     -------
-    str
-        Formatted string of the elapsed time if mode is "stop".
-        
+    str or None
+        The elapsed time when ``mode`` is ``"stop"``. ``"start"`` returns
+        ``None``.
+
     Raises
     ------
     ValueError
-        If the specified module is not supported or if the mode is invalid.
+        If ``module`` or ``mode`` is not supported, or the precision is
+        out of range.
+    RuntimeError
+        If ``mode`` is ``"stop"`` before a matching ``"start"``.
     """
 
     global ti
-   
-    # Input validations #
-    #-#-#-#-#-#-#-#-#-#-#
-    
-    # Module #
-    _validate_option("Module", module, MODULE_LIST)
 
-    # Fractional second precision #        
+    _validate_option("Module", module, MODULE_LIST)
     _validate_precision(frac_precision, max_prec=6)
-    
-    # Program progression #
-    #-#-#-#-#-#-#-#-#-#-#-#
-    
+
     if mode == "start":
         ti = MODULE_OPERATION_DICT[module]()
-        
-    elif mode == "stop":
-        tf = MODULE_OPERATION_DICT[module]()
-        elapsed_time = abs(ti - tf)
-       
-        elapsed_time_kwargs = dict(
+        return None
+
+    if mode == "stop":
+        if ti is None:
+            raise RuntimeError(
+                "Timer has not been started. Call program_exec_timer('start') first."
+            )
+        elapsed_time = abs(ti - MODULE_OPERATION_DICT[module]())
+        return parse_float_dt(
+            elapsed_time,
             module="str",
             origin="arbitrary",
-            frac_precision=frac_precision
-            )
-            
-        return parse_float_dt(elapsed_time, **elapsed_time_kwargs)
-    
-    else:
-        raise ValueError("Invalid mode. Choose 'start' or 'stop'.")
+            frac_precision=frac_precision,
+        )
 
-    
-def snippet_exec_timer(snippet_str, 
-                       repeats=None, 
-                       trials=int(1e4), 
-                       decimal_places=None,
+    raise ValueError("Invalid mode. Choose 'start' or 'stop'.")
+
+
+def _duration_scale(seconds):
+    """
+    Choose a scale and a unit so a short duration stays readable.
+
+    The units are display labels. They are not pandas timestamp aliases.
+    """
+    magnitude = abs(float(seconds))
+    if magnitude >= 1 or magnitude == 0:
+        return 1, "s"
+    if magnitude >= 1e-3:
+        return 1e3, "ms"
+    if magnitude >= 1e-6:
+        return 1e6, "µs"
+    return 1e9, "ns"
+
+
+def _show_duration(seconds, decimal_places, scale=None, unit=None):
+    """Return a duration and its unit, rounded when ``decimal_places`` is set."""
+    if scale is None:
+        scale, unit = (1, SEC_TIME_UNIT_STR)
+    shown = float(seconds) * scale
+    if decimal_places is not None:
+        shown = float(np_round(shown, decimal_places))
+    return shown, unit
+
+
+def _caller_globals():
+    """Global namespace of the function that called the timer."""
+    frame = inspect.currentframe()
+    caller = frame.f_back.f_back if frame is not None and frame.f_back is not None else None
+    return caller.f_globals if caller is not None else {}
+
+
+def snippet_exec_timer(snippet_str,
+                       repeats=None,
+                       trials=int(1e4),
+                       decimal_places=6,
                        format_time_str=False,
                        return_best_time=False):
-        
-    # Decimal places validation #
-    #-#-#-#-#-#-#-#-#-#-#-#-#-#-#
+    """
+    Time a Python statement given as source text.
 
-    param_keys = get_caller_args()
-    decimal_places_arg_pos = find_substring_index(param_keys, "decimal_places")
-    
-    if not isinstance(decimal_places, int):
-        raise TypeError(format_string(TYPE_ERROR_TEMPLATE, f'{param_keys[decimal_places_arg_pos]}'))
-    
-    # Set keyword argument dictionary for float time parsing #
-    #-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-
+    ``program_exec_timer`` brackets a block of the running program between
+    ``"start"`` and ``"stop"``. This function compiles ``snippet_str`` and
+    measures that statement with :mod:`timeit`.
 
-    float_time_parsing_kwargs =  dict(
-        module="str",
-        origin="arbitrary",
-        frac_precision=decimal_places
-    )
+    Parameters
+    ----------
+    snippet_str : str
+        Statement to time. Names in the statement are resolved in the
+        caller's global namespace.
+    repeats : int or None, optional
+        Number of repetitions. ``None`` runs the trial set once.
+    trials : int, optional
+        Executions of the statement inside each repetition. Default is 10000.
+    decimal_places : int or None, optional
+        Digits after the decimal point. ``None`` leaves the full precision.
+        Default is 6.
+    format_time_str : bool, optional
+        When ``True``, scale the result to s, ms, µs, or ns. When ``False``,
+        report seconds. Default is ``False``.
+    return_best_time : bool, optional
+        When ``repeats`` is set, also print the fastest repetition.
+        Default is ``False``.
 
-    # Execution time in the specified number of trials with no repeats #
-    #-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-
+    Returns
+    -------
+    None
+        The timings are printed.
+
+    Raises
+    ------
+    TypeError
+        If ``decimal_places`` is neither an integer nor ``None``.
+    """
+    if decimal_places is not None and not isinstance(decimal_places, int):
+        raise TypeError(format_string(TYPE_ERROR_TEMPLATE, "decimal_places"))
+
+    caller_globals = _caller_globals()
+
+    def present(seconds, scale=None, unit=None):
+        if format_time_str and scale is None:
+            scale, unit = _duration_scale(seconds)
+        elif not format_time_str:
+            scale, unit = 1, SEC_TIME_UNIT_STR
+        return _show_duration(seconds, decimal_places, scale, unit)
 
     if repeats is None:
-        exec_time_norep = timeit.timeit(setup=snippet_str,
-                                        number=trials,
-                                        globals=globals())
-        """
-        Equivalent to the following
-        ---------------------------
-        exec_time_norep = timeit.repeat(snippet_str, repeat=1, number=10000)[0]
-        """
-        
-        if decimal_places is not None:
-            exec_time_norep = np_round(exec_time_norep, decimal_places)
-        
-        if not format_time_str:
-            time_unit_str = SEC_TIME_UNIT_STR
-        else:
-            exec_time_norep = parse_float_dt(exec_time_norep, **float_time_parsing_kwargs)
-            time_unit_str = DEFAULT_TIME_UNIT_STR
-        
-        # Complete and display the corresponding output information table #
-        format_args_exec_timer1 = (time_unit_str, trials, exec_time_norep)
-        print_format_string(NOREP_EXEC_TIME_INFO_TEMPLATE, format_args_exec_timer1)
-      
-    # Execution time in the specified number of trials for several repeats #
-    #-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-#-
+        elapsed = timeit.timeit(stmt=snippet_str, number=trials, globals=caller_globals)
+        shown, unit = present(elapsed)
+        print_format_string(NOREP_EXEC_TIME_INFO_TEMPLATE, (unit, trials, shown))
+        return
 
+    samples = list(timeit.repeat(
+        stmt=snippet_str,
+        repeat=repeats,
+        number=trials,
+        globals=caller_globals,
+    ))
+    if format_time_str:
+        scale, unit = _duration_scale(min(samples, key=abs))
     else:
-        exec_time_rep = timeit.repeat(setup=snippet_str, 
-                                      repeat=repeats,
-                                      number=trials,
-                                      globals=globals())
-        
-        if decimal_places is not None:
-            exec_time_rep = np_round(exec_time_rep, decimal_places)
-        
-        # Compute best time
-        best_time = min(exec_time_rep) 
-        
-        # Format floated times to string representation (arbitrary origin)
-        if not format_time_str:
-            time_unit_str = SEC_TIME_UNIT_STR
-        else:
-            exec_time_rep = [parse_float_dt(t, **float_time_parsing_kwargs)
-                             for t in exec_time_rep]
-            best_time = parse_float_dt(best_time, **float_time_parsing_kwargs)
-            time_unit_str = DEFAULT_TIME_UNIT_STR
-          
-        # Complete and display the corresponding output information table
-        format_args_exec_timer2 = (time_unit_str, repeats, trials, exec_time_rep)
-        exec_timer2_str = format_string(REP_EXEC_TIME_INFO_TEMPLATE, format_args_exec_timer2)
-        
-        if not return_best_time:
-            print_format_string(REP_EXEC_TIME_INFO_TEMPLATE, format_args_exec_timer2)
-        else:
-            format_args_exec_timer3 = (exec_timer2_str, best_time)
-            print_format_string(REP_EXEC_TIME_INFO_BEST_TEMPLATE, format_args_exec_timer3)
+        scale, unit = 1, SEC_TIME_UNIT_STR
+    shown_samples = [present(sample, scale, unit)[0] for sample in samples]
+    report = format_string(
+        REP_EXEC_TIME_INFO_TEMPLATE,
+        (unit, repeats, trials, shown_samples),
+    )
+    if not return_best_time:
+        print(report)
+        return
+    best_shown, _unit = present(min(samples), scale, unit)
+    print_format_string(REP_EXEC_TIME_INFO_BEST_TEMPLATE, (report, best_shown))
     
 #%%
 
@@ -226,9 +254,11 @@ def snippet_exec_timer(snippet_str,
 # List of libraries containing methods for code execution timing #
 MODULE_LIST = ["os", "time", "timeit"]
 
+# None until program_exec_timer("start") records a clock reading.
+ti = None
+
 # Time units #
 SEC_TIME_UNIT_STR = 's'
-DEFAULT_TIME_UNIT_STR = 'formatted'
 
 # Template strings #
 #------------------#
@@ -238,7 +268,7 @@ NOREP_EXEC_TIME_INFO_TEMPLATE = \
 """Snippet execution time ({}), for {} trials with no repeats: {}"""
 
 REP_EXEC_TIME_INFO_TEMPLATE = \
-"""Snippet execution time ({}), for {} trials with and {} repeats:\n{}"""
+"""Snippet execution time ({}), for {} repeats of {} trials:\n{}"""
 
 REP_EXEC_TIME_INFO_BEST_TEMPLATE = \
 """{}\nBest: {}"""

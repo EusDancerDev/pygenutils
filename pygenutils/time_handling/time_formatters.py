@@ -82,7 +82,7 @@ def _validate_precision(frac_precision, option, min_prec=0, max_prec=9):
     """
     if ((frac_precision is not None) and not (min_prec <= frac_precision <= max_prec)):
         raise ValueError(f"Fractional precision must be between {min_prec} and {max_prec}.")
-    if ((7 <= frac_precision <= max_prec) and option != "pandas"):
+    if frac_precision is not None and 7 <= frac_precision <= max_prec and option != "pandas":
         raise ValueError(f"Only option 'pandas' supports precision={frac_precision}.")
         
 def _validate_unit(unit, module):
@@ -315,7 +315,9 @@ def parse_float_dt(datetime_float,
     _validate_option("Object type conversion", module, allowed_modules)
     
     # Time formatting string #
-    if module == "str" and not dt_fmt_str:
+    # An arbitrary duration is formatted from the elapsed seconds and does not
+    # use dt_fmt_str. A clock time still needs one.
+    if module == "str" and origin != "arbitrary" and not dt_fmt_str:
         raise ValueError("You must provide a formatting string.")
 
     # Fractional second precision #
@@ -486,11 +488,13 @@ def _format_arbitrary_dt(floated_time, frac_precision):
     days, hours = divmod(floated_time // 3600, 24)
     minutes, seconds = divmod(floated_time % 3600, 60)
     
-    # Maintain precisions higher than 6 in the upper bound #
-    if frac_precision > 6:
+    # Maintain precisions higher than 6 in the upper bound.
+    # None keeps the seconds value as calculated.
+    if frac_precision is not None and frac_precision > 6:
         frac_precision = 6
-        
-    seconds = round(seconds, frac_precision)
+
+    if frac_precision is not None:
+        seconds = round(seconds, frac_precision)
    
     # Format time parts #
     try:

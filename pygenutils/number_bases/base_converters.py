@@ -122,15 +122,25 @@ def dec2bin_basic(n):
     Parameters
     ----------
     n : int
-        The decimal number to convert.
-        
+        The decimal number to convert. Must be greater than or equal to zero.
+
     Returns
     -------
     str
         The binary representation of the input number.
+        Zero is ``"0"``.
+
+    Raises
+    ------
+    ValueError
+        If ``n`` is negative. The algorithm is defined for non-negative integers.
     """
     n_checked = _check_input_int(n)
-    bits_lsb_first = "" # LSB == Least Significant Bit
+    if n_checked < 0:
+        raise ValueError("dec2bin_basic accepts only non-negative integers.")
+    if n_checked == 0:
+        return "0"
+    bits_lsb_first = ""  # LSB == Least Significant Bit
     while n_checked >= 1:
         mod = n_checked % 2
         bits_lsb_first += str(mod)
