@@ -312,6 +312,40 @@ def format_table(nested_dict,
     -------
     table : str
         The formatted table string.
+
+    Examples
+    --------
+    With the index column:
+
+    >>> nested = {
+    ...     1: {'key1': 'val11', 'key2': 'val12'},
+    ...     2: {'key1': 'val21', 'key2': 'val22'},
+    ...     3: {'key1': 'val31', 'key2': 'val32'},
+    ... }
+    >>> print(format_table(nested, display_index=True))
+    |Index| key1| key2|
+    |=====|=====|=====|
+    |  1  |val11|val12|
+    |  2  |val21|val22|
+    |  3  |val31|val32|
+
+    Without the index column:
+
+    >>> print(format_table(nested, display_index=False))
+    | key1| key2|
+    |=====|=====|
+    |val11|val12|
+    |val21|val22|
+    |val31|val32|
+
+    With custom headers:
+
+    >>> print(format_table(nested, keys=['Column1', 'Column2'], display_index=True))
+    |Index|Column1|Column2|
+    |=====|=======|=======|
+    |  1  | val11 | val12 |
+    |  2  | val21 | val22 |
+    |  3  | val31 | val32 |
     """
     if not nested_dict:
         raise ValueError("The nested dictionary is empty.")
@@ -376,23 +410,6 @@ def format_table(nested_dict,
     table = '\n'.join([header_row, underline_row] + content_rows)
     return table
 
-# # Example usage
-# nested_dict = {
-#     1: {'key1': 'val11', 'key2': 'val12'},
-#     2: {'key1': 'val21', 'key2': 'val22'},
-#     3: {'key1': 'val31', 'key2': 'val32'}
-# }
-
-# # Print the table with the index
-# print(format_table(nested_dict, display_index=True))
-
-# # Print the table without the index
-# print(format_table(nested_dict, display_index=False))
-
-# # Print the table with custom headers
-# custom_keys = ['Column1', 'Column2']
-# print(format_table(nested_dict, keys=custom_keys, display_index=True))
-
 
 def format_table_from_list(dict_list,
                            keys=None,
@@ -448,6 +465,44 @@ def format_table_from_list(dict_list,
     -------
     table : str
         The formatted table string.
+
+    Examples
+    --------
+    With the index column, starting at 1:
+
+    >>> rows = [
+    ...     {'key1': 'val11', 'key2': 'val12'},
+    ...     {'key1': 'val21', 'key2': 'val22'},
+    ...     {'key1': 'val31', 'key2': 'val32'},
+    ... ]
+    >>> print(format_table_from_list(rows, display_index=True))
+    |Index| key1| key2|
+    |=====|=====|=====|
+    |  1  |val11|val12|
+    |  2  |val21|val22|
+    |  3  |val31|val32|
+
+    Without the index column:
+
+    >>> print(format_table_from_list(rows, display_index=False))
+    | key1| key2|
+    |=====|=====|
+    |val11|val12|
+    |val21|val22|
+    |val31|val32|
+
+    With custom headers and no index column:
+
+    >>> print(format_table_from_list(
+    ...     rows,
+    ...     keys=['Futbola', 'Esku pilota edo pala'],
+    ...     display_index=False,
+    ... ))
+    |Futbola|Esku pilota edo pala|
+    |=======|====================|
+    | val11 |       val12        |
+    | val21 |       val22        |
+    | val31 |       val32        |
     """
     if not dict_list:
         raise ValueError("The dictionary list is empty.")
@@ -519,25 +574,6 @@ def format_table_from_list(dict_list,
     table = '\n'.join([header_row, underline_row] + content_rows)
     return table
 
-# # Example usage
-# dict_list = [
-#     {'key1': 'val11', 'key2': 'val12'},
-#     {'key1': 'val21', 'key2': 'val22'},
-#     {'key1': 'val31', 'key2': 'val32'}
-# ]
-
-# # Print the table with the index
-# print(format_table_from_list(dict_list, display_index=True))
-# print(2*"\n")
-
-# # Print the table without the index
-# print(format_table_from_list(dict_list, display_index=False))
-# print(2*"\n")
-
-# # Print the table with custom headers
-# custom_keys = ['Futbola', 'Esku pilota edo pala']
-# print(format_table_from_list(dict_list, keys=custom_keys, display_index=False))
-
 
 def format_table_from_lists(keys, values,
                             display_index=True, 
@@ -577,14 +613,32 @@ def format_table_from_lists(keys, values,
     
     Examples
     --------
-    Single row:
-    >>> format_table_from_lists(['Key1', 'Key2'], ['Value1', 'Value2'])
-    | Key1 | Key2 |
-    |======|======|
-    |Value1|Value2|
-    
-    Multiple rows:
-    >>> format_table_from_lists(['Key1', 'Key2'], [['Value1', 'Value2'], ['Value3', 'Value4']])
+    One row. The index column is included unless ``display_index`` is False:
+
+    >>> print(format_table_from_lists(['Key1', 'Key2'], ['Value1', 'Value2']))
+    |Index| Key1 | Key2 |
+    |=====|======|======|
+    |  1  |Value1|Value2|
+
+    Several rows, with the index column:
+
+    >>> print(format_table_from_lists(
+    ...     ['Key1', 'Key2'],
+    ...     [['Value1', 'Value2'], ['Value3', 'Value4']],
+    ...     display_index=True,
+    ... ))
+    |Index| Key1 | Key2 |
+    |=====|======|======|
+    |  1  |Value1|Value2|
+    |  2  |Value3|Value4|
+
+    The same rows without the index column:
+
+    >>> print(format_table_from_lists(
+    ...     ['Key1', 'Key2'],
+    ...     [['Value1', 'Value2'], ['Value3', 'Value4']],
+    ...     display_index=False,
+    ... ))
     | Key1 | Key2 |
     |======|======|
     |Value1|Value2|
@@ -643,18 +697,6 @@ def format_table_from_lists(keys, values,
     # Combine all parts
     table = '\n'.join([header_row, underline_row] + content_rows)
     return table
-
-
-# # Example usage
-# keys = ['Key1', 'Key2']
-# values = [['Value1', 'Value2'], ['Value3', 'Value4']]
-
-# # Print the table with the index
-# print(format_table_from_lists(keys, values, display_index=True))
-# print(2*"\n")
-
-# # Print the table without the index
-# print(format_table_from_lists(keys, values, display_index=False))
 
 # %%
 

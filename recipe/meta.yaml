@@ -1,5 +1,5 @@
 {% set name = "pygenutils" %}
-{% set version = "17.2.2" %}
+{% set version = "17.2.3" %}
 
 package:
   name: {{ name|lower }}

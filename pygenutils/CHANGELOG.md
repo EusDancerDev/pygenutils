@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## [17.2.3] - 2026-12-03
+
+### Changed (17.2.3)
+
+#### **Documentation** (changing; 17.2.3)
+
+- **`format_table` and `format_table_from_list`:** the commented examples now live in the docstrings. Each shows the index column, the same table without it, and custom headers.
+- **`format_table_from_lists`:** the examples include the index column printed by default, and the same table without it. The commented block is gone.
+- **Version:** release **17.2.3** recorded in **`pyproject.toml`**, **`pygenutils/__init__.py`**, and **`recipe/meta.yaml`**.
+
+---
+
 ## [17.2.2] - 2026-12-02
 
 ### Fixed (17.2.2)
