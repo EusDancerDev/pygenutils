@@ -49,10 +49,16 @@ ZERO_PADDING = None
 
 # Audio bitrate fraction (multiplied by 32 to get kbps)
 # Common ranges: 2-16 for 64-512kbps (speech to high-quality music)
+# None omits -b:a, so a re-encode uses the encoder default.
+# Re-encoding itself follows AUDIO_CODEC: None or "copy"
+# stream-copies the audio and ignores this value.
 AUDIO_BITRATE_FRACTION = 4
 
-# Video bitrate fraction (multiplied by 32 to get kbps)  
+# Video bitrate fraction (multiplied by 32 to get kbps)
 # Common ranges: 31-3125+ for 1-100+Mbps (360p to 4K+)
+# None omits -b:v, so a re-encode uses the encoder default.
+# Re-encoding itself follows VIDEO_CODEC: None or "copy"
+# stream-copies the video and ignores this value.
 VIDEO_BITRATE_FRACTION = 4
 
 # Codec settings #

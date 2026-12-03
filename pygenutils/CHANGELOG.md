@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## [17.2.4] - 2026-12-03
+
+### Changed (17.2.4)
+
+#### **Documentation** (changing; 17.2.4)
+
+- **`merge_audio_and_video`:** the bitrate comments state what `None` does. `AUDIO_BITRATE_FRACTION` of `None` omits `-b:a`, and `VIDEO_BITRATE_FRACTION` of `None` omits `-b:v`. A re-encode then uses the encoder default. Re-encoding itself follows the codec: `None` or `"copy"` stream-copies that stream and ignores the fraction.
+- **Version:** release **17.2.4** recorded in **`pyproject.toml`**, **`pygenutils/__init__.py`**, and **`recipe/meta.yaml`**.
+
+---
+
 ## [17.2.3] - 2026-12-03
 
 ### Changed (17.2.3)
