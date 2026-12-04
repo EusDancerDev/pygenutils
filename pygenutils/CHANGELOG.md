@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## [18.0.1] - 2026-12-04
+
+### Changed (18.0.1)
+
+#### **Documentation** (changing; 18.0.1)
+
+- **`merge_audio_and_video` and `merge_audio_or_video`:** the bitrate notes no longer read as if the fraction itself can be `"copy"`. `None` omits the bitrate flag. The fraction is ignored when the matching codec is `"copy"`.
+- **Version:** release **18.0.1** recorded in **`pyproject.toml`**, **`pygenutils/__init__.py`**, and **`recipe/meta.yaml`**.
+
+---
+
 ## [18.0.0] - 2026-12-04
 
 ### Changed (18.0.0)

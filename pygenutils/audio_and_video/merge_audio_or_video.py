@@ -51,13 +51,13 @@ OUTPUT_FILE_NAME = f"merged_media_file.{OUTPUT_EXT}"
 # Audio bitrate fraction (multiplied by 32 to get kbps)
 # Common ranges: 2-16 for 64-512kbps (speech to high-quality music)
 # None omits -b:a, so a re-encode uses the encoder default.
-# "copy" stream-copies the audio and ignores this value.
+# Ignored when AUDIO_CODEC is "copy".
 AUDIO_BITRATE_FRACTION = 4
 
 # Video bitrate fraction (multiplied by 32 to get kbps)
 # Common ranges: 31-3125+ for 1-100+Mbps (360p to 4K+)
 # None omits -b:v, so a re-encode uses the encoder default.
-# "copy" stream-copies the video and ignores this value.
+# Ignored when VIDEO_CODEC is "copy".
 VIDEO_BITRATE_FRACTION = 4
 
 # Codec settings #

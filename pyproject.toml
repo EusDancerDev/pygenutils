@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pygenutils"
-version = "18.0.0"
+version = "18.0.1"
 license = "MIT"
 license-files = ["LICENSE"]
 description = "A comprehensive Python utility library for general-purpose and specialised tasks"
