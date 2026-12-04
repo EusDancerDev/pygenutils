@@ -28,7 +28,7 @@ OUTPUT_EXT = "mp4"
 # Input media #
 #-------------#
 
-# Media input can be a list of files or a single file containing file names
+# A list of paths, one existing media file, or a text file of paths.
 MEDIA_INPUT = [
     "media_file_name_1.mp3",
     "media_file_name_2.mp4",
@@ -40,6 +40,8 @@ MEDIA_INPUT = [
 #--------------#
 
 # Merged media file #
+# None writes out_file.mp4. A bare name gains .mp4.
+# A name that already has a media extension is kept.
 OUTPUT_FILE_NAME = f"merged_media_file.{OUTPUT_EXT}"
 # OUTPUT_FILE_NAME = None
 
@@ -48,26 +50,29 @@ OUTPUT_FILE_NAME = f"merged_media_file.{OUTPUT_EXT}"
 
 # Audio bitrate fraction (multiplied by 32 to get kbps)
 # Common ranges: 2-16 for 64-512kbps (speech to high-quality music)
+# None omits -b:a, so a re-encode uses the encoder default.
+# "copy" stream-copies the audio and ignores this value.
 AUDIO_BITRATE_FRACTION = 4
 
-# Video bitrate fraction (multiplied by 32 to get kbps)  
+# Video bitrate fraction (multiplied by 32 to get kbps)
 # Common ranges: 31-3125+ for 1-100+Mbps (360p to 4K+)
+# None omits -b:v, so a re-encode uses the encoder default.
+# "copy" stream-copies the video and ignores this value.
 VIDEO_BITRATE_FRACTION = 4
 
 # Codec settings #
 #----------------#
 
-# Video codec to use (None = no re-encoding, "copy" = stream copy, "libx264" = H.264, etc.)
-VIDEO_CODEC = None
+# "copy" stream-copies the video. A codec name such as "libx264" re-encodes it.
+VIDEO_CODEC = "copy"
 
-# Audio codec to use (None = no re-encoding, "copy" = stream copy, "aac" = AAC, etc.)
-AUDIO_CODEC = None
+# "copy" stream-copies the audio. A codec name such as "aac" re-encodes it.
+AUDIO_CODEC = "copy"
 
-# Encoding preset for video codec (only used if video_codec is not None and not "copy")
+# Used only when the video stream is re-encoded.
 PRESET = "medium"
 
-# Safe mode for ffmpeg #
-# If True, ffmpeg runs in safe mode to prevent unsafe file operations
+# Accepted by the caller. The concat demuxer always uses -safe 0.
 SAFE = True
 
 # Overwrite existing files #
@@ -86,18 +91,18 @@ SHELL = True
 
 def main():
     merge_individual_media_files(
-    MEDIA_INPUT,
-    safe=SAFE,
-    output_file_name=OUTPUT_FILE_NAME,
-    audio_bitrate_fraction=AUDIO_BITRATE_FRACTION,
-    video_bitrate_fraction=VIDEO_BITRATE_FRACTION,
-    video_codec=VIDEO_CODEC,
-    audio_codec=AUDIO_CODEC,
-    preset=PRESET,
-    overwrite=OVERWRITE,
-    capture_output=CAPTURE_OUTPUT,
-    return_output_name=RETURN_OUTPUT_NAME,
-    encoding=ENCODING,
+        MEDIA_INPUT,
+        safe=SAFE,
+        output_file_name=OUTPUT_FILE_NAME,
+        audio_bitrate_fraction=AUDIO_BITRATE_FRACTION,
+        video_bitrate_fraction=VIDEO_BITRATE_FRACTION,
+        video_codec=VIDEO_CODEC,
+        audio_codec=AUDIO_CODEC,
+        preset=PRESET,
+        overwrite=OVERWRITE,
+        capture_output=CAPTURE_OUTPUT,
+        return_output_name=RETURN_OUTPUT_NAME,
+        encoding=ENCODING,
         shell=SHELL,
     )
 

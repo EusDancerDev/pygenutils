@@ -43,34 +43,34 @@ SEARCH_PATH = "(default_search_path)"
 COMMON_KWARGS = dict(search_path=SEARCH_PATH, match_type="glob_left")
 
 # Zero-padding and bitrate fractions #
-#-------------------------------------#
+#------------------------------------#
 
+# Width of the generated numbers. None leaves them unpadded.
+# Used only when the output list below is None.
 ZERO_PADDING = None
 
 # Audio bitrate fraction (multiplied by 32 to get kbps)
 # Common ranges: 2-16 for 64-512kbps (speech to high-quality music)
 # None omits -b:a, so a re-encode uses the encoder default.
-# Re-encoding itself follows AUDIO_CODEC: None or "copy"
-# stream-copies the audio and ignores this value.
+# "copy" stream-copies the audio and ignores this value.
 AUDIO_BITRATE_FRACTION = 4
 
 # Video bitrate fraction (multiplied by 32 to get kbps)
 # Common ranges: 31-3125+ for 1-100+Mbps (360p to 4K+)
 # None omits -b:v, so a re-encode uses the encoder default.
-# Re-encoding itself follows VIDEO_CODEC: None or "copy"
-# stream-copies the video and ignores this value.
+# "copy" stream-copies the video and ignores this value.
 VIDEO_BITRATE_FRACTION = 4
 
 # Codec settings #
 #----------------#
 
-# Video codec to use (None = no re-encoding, "copy" = stream copy, "libx264" = H.264, etc.)
-VIDEO_CODEC = None
+# "copy" stream-copies the video. A codec name such as "libx264" re-encodes it.
+VIDEO_CODEC = "copy"
 
-# Audio codec to use (None = no re-encoding, "copy" = stream copy, "aac" = AAC, etc.)
-AUDIO_CODEC = None
+# "copy" stream-copies the audio. A codec name such as "aac" re-encodes it.
+AUDIO_CODEC = "copy"
 
-# Encoding preset for video codec (only used if video_codec is not None and not "copy")
+# Used only when the video stream is re-encoded.
 PRESET = "medium"
 
 # Overwrite existing files #
@@ -90,12 +90,17 @@ SHELL = True
 def main():
     from filewise.file_operations.path_utils import find_files
 
+    # find_files returns lists. Each argument also accepts one existing
+    # media file, or a text file of paths with one name per line.
     input_audio_file_list = find_files(AUDIO_FILE_PATTERN, **COMMON_KWARGS)
     input_video_file_list = find_files(VIDEO_FILE_PATTERN, **COMMON_KWARGS)
     output_file_name_list = [
         f"{input_audio_file.split(AUDIO_DELIMITER)[0][:-1]}.{VIDEO_EXTENSION}"
         for input_audio_file in input_audio_file_list
     ]
+    # output_file_name_list = None
+    # None writes merged_video_1.mp4, merged_video_2.mp4, and so on.
+    # ZERO_PADDING then sets how wide those numbers are.
     merge_media_files(
         input_audio_file_list,
         input_video_file_list,

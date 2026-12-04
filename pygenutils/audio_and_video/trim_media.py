@@ -62,13 +62,13 @@ VIDEO_BITRATE_FRACTION = 4
 # Codec settings #
 #----------------#
 
-# Video codec to use (None = no re-encoding, "copy" = stream copy, "libx264" = H.264, etc.)
-VIDEO_CODEC = None
+# "copy" stream-copies the video. A codec name such as "libx264" re-encodes it.
+VIDEO_CODEC = "copy"
 
-# Audio codec to use (None = no re-encoding, "copy" = stream copy, "aac" = AAC, etc.)
-AUDIO_CODEC = None
+# "copy" stream-copies the audio. A codec name such as "aac" re-encodes it.
+AUDIO_CODEC = "copy"
 
-# Encoding preset for video codec (only used if video_codec is not None and not "copy")
+# Used only when the video stream is re-encoded.
 PRESET = "medium"
 
 # Overwrite existing files #

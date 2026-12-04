@@ -126,10 +126,14 @@ def _validate_codec_options(audio_bitrate_fraction, video_bitrate_fraction,
     """
     _validate_positive_int_or_none("audio_bitrate_fraction", audio_bitrate_fraction)
     _validate_positive_int_or_none("video_bitrate_fraction", video_bitrate_fraction)
-    if video_codec is not None and not isinstance(video_codec, str):
-        raise ValueError("'video_codec' must be a string or None.")
-    if audio_codec is not None and not isinstance(audio_codec, str):
-        raise ValueError("'audio_codec' must be a string or None.")
+    if not isinstance(video_codec, str) or not video_codec:
+        raise ValueError(
+            "'video_codec' must be a string. Use 'copy' to stream-copy the video."
+        )
+    if not isinstance(audio_codec, str) or not audio_codec:
+        raise ValueError(
+            "'audio_codec' must be a string. Use 'copy' to stream-copy the audio."
+        )
     if preset not in VALID_PRESETS:
         raise ValueError(f"'preset' must be one of {VALID_PRESETS}, got '{preset}'.")
     if not isinstance(overwrite, bool):
@@ -144,8 +148,8 @@ def _bitrate_kbps(fraction):
 
 
 def _uses_stream_copy(codec):
-    """``None`` and ``"copy"`` both mean stream copy, not a re-encode."""
-    return codec is None or codec == "copy"
+    """``"copy"`` stream-copies the stream. Any other name re-encodes it."""
+    return codec == "copy"
 
 
 def _stream_codec_args(stream, codec, bitrate_kbps, preset=None):
@@ -337,8 +341,8 @@ def merge_media_files(audio_files,
                       zero_padding=1,
                       audio_bitrate_fraction=5,
                       video_bitrate_fraction=5,
-                      video_codec=None,
-                      audio_codec=None,
+                      video_codec="copy",
+                      audio_codec="copy",
                       preset="medium",
                       overwrite=True,
                       capture_output=False,
@@ -365,12 +369,12 @@ def merge_media_files(audio_files,
     video_bitrate_fraction : int | None, optional
         Multiplied by 32 to give kbps. Applied only when the video stream
         is re-encoded. ``None`` omits the bitrate.
-    video_codec : str | None, optional
-        ``None`` and ``"copy"`` stream-copy the video. Any other string,
-        such as ``"libx264"``, re-encodes it.
-    audio_codec : str | None, optional
-        ``None`` and ``"copy"`` stream-copy the audio. Any other string,
-        such as ``"aac"``, re-encodes it.
+    video_codec : str, optional
+        ``"copy"`` stream-copies the video. Any other string, such as
+        ``"libx264"``, re-encodes it.
+    audio_codec : str, optional
+        ``"copy"`` stream-copies the audio. Any other string, such as
+        ``"aac"``, re-encodes it.
     preset : str, optional
         Video encoding preset. Used only when the video stream is re-encoded.
     overwrite : bool, optional
@@ -449,8 +453,8 @@ def merge_individual_media_files(media_inputs,
                                  output_file_name=None,
                                  audio_bitrate_fraction=5,
                                  video_bitrate_fraction=5,
-                                 video_codec=None,
-                                 audio_codec=None,
+                                 video_codec="copy",
+                                 audio_codec="copy",
                                  preset="medium",
                                  overwrite=True,
                                  capture_output=False,
@@ -474,10 +478,10 @@ def merge_individual_media_files(media_inputs,
         Multiplied by 32 to give kbps. Applied only when audio is re-encoded.
     video_bitrate_fraction : int | None, optional
         Multiplied by 32 to give kbps. Applied only when video is re-encoded.
-    video_codec : str | None, optional
-        ``None`` and ``"copy"`` stream-copy the video.
-    audio_codec : str | None, optional
-        ``None`` and ``"copy"`` stream-copy the audio.
+    video_codec : str, optional
+        ``"copy"`` stream-copies the video. Any other string re-encodes it.
+    audio_codec : str, optional
+        ``"copy"`` stream-copies the audio. Any other string re-encodes it.
     preset : str, optional
         Video encoding preset. Used only when the video stream is re-encoded.
     overwrite : bool, optional
@@ -553,8 +557,8 @@ def cut_media_files(media_inputs,
                     zero_padding=1,
                     audio_bitrate_fraction=5,
                     video_bitrate_fraction=5,
-                    video_codec=None,
-                    audio_codec=None,
+                    video_codec="copy",
+                    audio_codec="copy",
                     preset="medium",
                     overwrite=True,
                     capture_output=False,
@@ -583,10 +587,10 @@ def cut_media_files(media_inputs,
         Multiplied by 32 to give kbps. Applied only when audio is re-encoded.
     video_bitrate_fraction : int | None, optional
         Multiplied by 32 to give kbps. Applied only when video is re-encoded.
-    video_codec : str | None, optional
-        ``None`` and ``"copy"`` stream-copy the video.
-    audio_codec : str | None, optional
-        ``None`` and ``"copy"`` stream-copy the audio.
+    video_codec : str, optional
+        ``"copy"`` stream-copies the video. Any other string re-encodes it.
+    audio_codec : str, optional
+        ``"copy"`` stream-copies the audio. Any other string re-encodes it.
     preset : str, optional
         Video encoding preset. Used only when the video stream is re-encoded.
     overwrite : bool, optional

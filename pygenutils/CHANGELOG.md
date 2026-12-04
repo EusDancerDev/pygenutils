@@ -4,6 +4,23 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## [18.0.0] - 2026-12-04
+
+### Changed (18.0.0)
+
+#### **Breaking** (audio and video; 18.0.0)
+
+- **`video_codec` and `audio_codec`:** both must be a non-empty string. `"copy"` stream-copies that stream. Any other name re-encodes it. `None` raises `ValueError` and names `'copy'` as the stream-copy value. `merge_media_files`, `merge_individual_media_files`, and `cut_media_files` default both codecs to `"copy"`.
+
+#### **Documentation** (changing; 18.0.0)
+
+- **`merge_audio_and_video`:** an omitted output list writes `merged_video_1.mp4`, `merged_video_2.mp4`, and so on. `zero_padding` applies only in that case. Each input may be a list, one existing media file, or a text file of paths.
+- **`merge_audio_or_video`:** `output_file_name` of `None` writes `out_file.mp4`. A bare name gains `.mp4`.
+- **`trim_media`:** the codec constants are `"copy"`.
+- **Version:** release **18.0.0** recorded in **`pyproject.toml`**, **`pygenutils/__init__.py`**, and **`recipe/meta.yaml`**.
+
+---
+
 ## [17.2.4] - 2026-12-03
 
 ### Changed (17.2.4)
