@@ -15,6 +15,7 @@ but keep in mind that the module is designed to work with absolute paths.
 #------------------------#
 
 from pygenutils.audio_and_video.audio_and_video_manipulation import cut_media_files
+from pygenutils.time_handling.program_snippet_exec_timers import program_exec_timer
 
 #-------------------#
 # Define parameters #
@@ -86,6 +87,7 @@ SHELL = True
 #---------------------#
 
 def main():
+    program_exec_timer("start")
     cut_media_files(
     MEDIA_INPUT,
     START_TIME_LIST,
@@ -103,6 +105,7 @@ def main():
     encoding=ENCODING,
         shell=SHELL,
     )
+    program_exec_timer("stop")
 
 
 if __name__ == "__main__":

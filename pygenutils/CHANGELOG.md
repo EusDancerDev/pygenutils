@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## [18.0.2] - 2026-12-05
+
+### Changed (18.0.2)
+
+#### **Audio and video** (changing; 18.0.2)
+
+- **`merge_audio_and_video`, `merge_audio_or_video`, and `trim_media`:** `main()` calls **`program_exec_timer("start")`** before the media work and **`program_exec_timer("stop")`** after it.
+- **Version:** release **18.0.2** recorded in **`pyproject.toml`**, **`pygenutils/__init__.py`**, and **`recipe/meta.yaml`**.
+
+---
+
 ## [18.0.1] - 2026-12-04
 
 ### Changed (18.0.1)

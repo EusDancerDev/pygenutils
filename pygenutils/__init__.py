@@ -3,7 +3,7 @@
 
 # pygenutils/__init__.py
 
-__version__ = "18.0.1"
+__version__ = "18.0.2"
 
 # Define what should be available when using 'from pygenutils import *'
 __all__ = [
