@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## [18.0.3] - 2026-12-06
+
+### Changed (18.0.3)
+
+#### **Audio and video** (changing; 18.0.3)
+
+- **`merge_media_files`, `merge_individual_media_files`, and `cut_media_files`:** progress is a styled block. Each report shows the output path, an underlined counter, and the fields that operation has: audio and video paths, the concat source, or the cut input and times.
+- **Version:** release **18.0.3** recorded in **`pyproject.toml`**, **`pygenutils/__init__.py`**, and **`recipe/meta.yaml`**. The conda build number is **0**.
+
+---
+
 ## [18.0.2] - 2026-12-05
 
 ### Changed (18.0.2)

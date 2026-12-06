@@ -16,6 +16,7 @@ import tempfile
 
 from pygenutils.arrays_and_lists.data_manipulation import flatten_list
 from pygenutils.operative_systems.os_operations import run_system_command, exit_info
+from pygenutils.strings.text_formatters import format_string, string_underliner
 from pygenutils.time_handling.time_formatters import parse_dt_string
 
 #--------------------------#
@@ -332,6 +333,19 @@ def _raise_if_failures(action, failures):
         raise RuntimeError(f"Failed to {action}:\n{details}")
 
 
+def _print_media_progress(output_file, counter_template, counter_args, detail_template, detail_args):
+    """Print the output path, an underlined counter, then the operation's fields."""
+    output_line = format_string("OUTPUT FILE = {}", output_file)
+    counter_line = format_string(counter_template, counter_args)
+    detail = format_string(detail_template, detail_args)
+    print(
+        string_underliner(output_line, "="),
+        string_underliner(counter_line, "="),
+        detail,
+        sep="\n",
+    )
+
+
 # Main functions #
 #----------------#
 
@@ -431,9 +445,12 @@ def merge_media_files(audio_files,
     for index, (audio_file, video_file, output_file) in enumerate(
         zip(audio_file_list, video_file_list, output_file_list), start=1
     ):
-        print(
-            f"Creating merged file {index}/{pair_count}: {output_file} "
-            f"from audio '{audio_file}' and video '{video_file}'"
+        _print_media_progress(
+            output_file,
+            "Merging file {} out of {}...",
+            [index, pair_count],
+            "\nAUDIO FILE = {}\nVIDEO FILE = {}",
+            [audio_file, video_file],
         )
         command = _build_pair_merge_command(
             audio_file, video_file, output_file, overwrite,
@@ -532,7 +549,13 @@ def merge_individual_media_files(media_inputs,
         if isinstance(media_inputs, list)
         else f"files listed in '{media_inputs}'"
     )
-    print(f"Creating merged file {output_path} from {source}")
+    _print_media_progress(
+        output_path,
+        "Merging {} {} files...",
+        [len(file_list), file_type],
+        "\nSOURCE = {}",
+        source,
+    )
 
     list_path = _write_concat_list(file_list)
     try:
@@ -649,9 +672,12 @@ def cut_media_files(media_inputs,
     ):
         start_desc = start_time if start_time != "start" else "the beginning"
         end_desc = end_time if end_time != "end" else "the end"
-        print(
-            f"Creating cut file {index}/{file_count}: {output_file} "
-            f"from '{input_file}' (from {start_desc} to {end_desc})"
+        _print_media_progress(
+            output_file,
+            "Cutting file {} out of {}...",
+            [index, file_count],
+            "\nINPUT FILE = {}\nSTART = {}\nEND = {}",
+            [input_file, start_desc, end_desc],
         )
         command = _build_cut_command(
             input_file, output_file, start_time, end_time, overwrite,
