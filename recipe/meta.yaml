@@ -10,6 +10,7 @@ source:
 
 build:
   noarch: python
+  number: 1
   script: "{{ PYTHON }} -m pip install . --no-deps --ignore-installed -vv"
 
 requirements:
@@ -20,11 +21,11 @@ requirements:
     - wheel
   run:
     - python >=3.10
-    - pip
-    # Core dependencies available in conda channels
     - numpy >=2.2.3
     - pandas >=2.2.3
-    # Note: more_itertools, filewise and paramlib will be installed via pip during post-link
+    - more-itertools >=10.0.0
+    - intervaltree >=3.1.0
+    - paramlib >=3.6.0
 
 test:
   imports:

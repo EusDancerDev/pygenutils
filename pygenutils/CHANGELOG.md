@@ -13,6 +13,11 @@ All notable changes to this project will be documented in this file.
 - **`merge_audio_and_video`, `merge_audio_or_video`, and `trim_media`:** `main()` calls **`program_exec_timer("start")`** before the media work and **`program_exec_timer("stop")`** after it.
 - **Version:** release **18.0.2** recorded in **`pyproject.toml`**, **`pygenutils/__init__.py`**, and **`recipe/meta.yaml`**.
 
+#### **Conda build 1** (changing; 18.0.2)
+
+- **`recipe/meta.yaml`:** build number **1**. **`more-itertools`**, **`intervaltree`**, and **`paramlib`** are conda run dependencies. **`pip`** is no longer a run dependency.
+- **`recipe/post-link.sh`:** removed, so a conda install no longer fetches those packages from PyPI.
+
 ---
 
 ## [18.0.1] - 2026-12-04
