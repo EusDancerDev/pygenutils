@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## [18.0.6] - 2026-12-07
+
+### Changed (18.0.6)
+
+#### **Audio and video** (changing; 18.0.6)
+
+- **`merge_audio_and_video`, `merge_audio_or_video`, and `trim_media`:** `FRAC_PRECISION` is **2**. The timer library default stays **3**.
+- **Version:** release **18.0.6** recorded in **`pyproject.toml`**, **`pygenutils/__init__.py`**, and **`recipe/meta.yaml`**. The conda build number is **0**.
+
+---
+
 ## [18.0.5] - 2026-12-07
 
 ### Changed (18.0.5)

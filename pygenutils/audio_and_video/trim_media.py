@@ -83,7 +83,7 @@ ENCODING = "utf-8"
 SHELL = True
 
 # Digits after the decimal point in the elapsed-time report (0 to 6). #
-FRAC_PRECISION = 3
+FRAC_PRECISION = 2
 
 #---------------------#
 # Program progression #
