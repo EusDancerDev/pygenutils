@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## [18.0.5] - 2026-12-07
+
+### Changed (18.0.5)
+
+#### **Audio and video** (changing; 18.0.5)
+
+- **`merge_audio_and_video`:** `SEARCH_PATH` is `"."`, the current working directory. The old `"(default_search_path)"` string was passed to `find_files` and matched no directory.
+- **`merge_audio_and_video`, `merge_audio_or_video`, and `trim_media`:** `main()` prints the string returned by **`program_exec_timer("stop", frac_precision=FRAC_PRECISION)`**. `FRAC_PRECISION` is **3**, the same default the timer already used.
+- **Version:** release **18.0.5** recorded in **`pyproject.toml`**, **`pygenutils/__init__.py`**, and **`recipe/meta.yaml`**. The conda build number is **0**.
+
+---
+
 ## [18.0.3] - 2026-12-06
 
 ### Changed (18.0.3)

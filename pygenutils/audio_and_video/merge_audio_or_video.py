@@ -86,6 +86,9 @@ RETURN_OUTPUT_NAME = False
 ENCODING = "utf-8"
 SHELL = True
 
+# Digits after the decimal point in the elapsed-time report (0 to 6). #
+FRAC_PRECISION = 3
+
 #---------------------#
 # Program progression #
 #---------------------#
@@ -107,7 +110,8 @@ def main():
         encoding=ENCODING,
         shell=SHELL,
     )
-    program_exec_timer("stop")
+    elapsed_time = program_exec_timer("stop", frac_precision=FRAC_PRECISION)
+    print(f"Elapsed time: {elapsed_time}")
 
 
 if __name__ == "__main__":

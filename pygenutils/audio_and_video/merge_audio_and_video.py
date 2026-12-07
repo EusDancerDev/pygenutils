@@ -34,8 +34,8 @@ AUDIO_FILE_PATTERN = f"_{AUDIO_DELIMITER}.{AUDIO_EXTENSION}"
 VIDEO_EXTENSION = "mp4"
 VIDEO_FILE_PATTERN = f"_{VIDEO_DELIMITER}.{VIDEO_EXTENSION}"
 
-# Path to walk into for file searching #
-SEARCH_PATH = "(default_search_path)"
+# Path to walk into for file searching. "." is the current working directory. #
+SEARCH_PATH = "."
 
 # Input media #
 #-------------#
@@ -84,6 +84,9 @@ RETURN_OUTPUT_NAME = False
 ENCODING = "utf-8"
 SHELL = True
 
+# Digits after the decimal point in the elapsed-time report (0 to 6). #
+FRAC_PRECISION = 3
+
 #-------------------#
 # Program operation #
 #-------------------#
@@ -119,7 +122,8 @@ def main():
         encoding=ENCODING,
         shell=SHELL,
     )
-    program_exec_timer("stop")
+    elapsed_time = program_exec_timer("stop", frac_precision=FRAC_PRECISION)
+    print(f"Elapsed time: {elapsed_time}")
 
 
 if __name__ == "__main__":
