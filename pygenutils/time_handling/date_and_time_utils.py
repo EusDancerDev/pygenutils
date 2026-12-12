@@ -84,7 +84,7 @@ def _validate_option(arg_iterable, error_class, error_str):
     err_clas_arg_pos = find_substring_index(param_keys, "error_class")
     
     if error_class not in ERROR_CLASS_LIST:
-        raise KeyError(f"Unsupported error class '{param_keys[err_clas_arg_pos]}'. "
+        raise KeyError(f"Unsupported error class {param_keys[err_clas_arg_pos]!r}. "
                        f"Choose one from {ERROR_CLASS_LIST}.")
     
     option = arg_iterable[0]
@@ -165,7 +165,7 @@ def get_current_datetime(dtype="datetime", time_fmt_str=None, tz_arg=None):
     if (isinstance(current_time, str) and time_fmt_str is not None):
         raise ValueError("Current time is already a string. "
                          f"Choose another data type or "
-                         f"set '{param_keys[fmt_str_arg_pos]}' to None.")
+                         f"set {param_keys[fmt_str_arg_pos]!r} to None.")
     
     # Format the object based on 'time_fmt_str' variable, if provided #
     if time_fmt_str is not None:
@@ -420,7 +420,7 @@ def get_current_datetime(dtype="datetime", time_fmt_str=None, tz_arg=None):
     if (isinstance(current_time, str) and time_fmt_str is not None):
         raise ValueError("Current time is already a string. "
                          f"Choose another data type or "
-                         f"set '{param_keys[fmt_str_arg_pos]}' to None.")
+                         f"set {param_keys[fmt_str_arg_pos]!r} to None.")
     
     # Format the object based on 'time_fmt_str' variable, if provided #
     if time_fmt_str is not None:
@@ -464,9 +464,9 @@ def get_datetime_object_unit(dt_obj):
         if ("[" in dtype_str and "]" in dtype_str):
             return dtype_str.split("[", 1)[1].split("]", 1)[0]
         else:
-            raise ValueError(f"Could not determine unit from dtype: '{dtype_str}'")
+            raise ValueError(f"Could not determine unit from dtype: {dtype_str!r}")
     else:
-        raise AttributeError(f"Object of type '{obj_type}' has no attribute 'dtype'.")
+        raise AttributeError(f"Object of type {obj_type!r} has no attribute 'dtype'.")
         
 
 def infer_frequency(data):

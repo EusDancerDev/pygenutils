@@ -140,7 +140,7 @@ def sort_values_standard(array, key=None, reverse=False,
             array = array.sort_values(ascending=not reverse)
         return np.array(array) if want_numpy_array else array
     else:
-        raise TypeError(f"Unsupported type '{type(array)}' for sorting.")
+        raise TypeError(f"Unsupported type {type(array)!r} for sorting.")
 
 def sort_1d_basic(arr, reverse=False):
     """
@@ -226,7 +226,7 @@ def sort_rows_by_column(array, ncol, reverse=False, order=None):
         array = np.array(array) if isinstance(array, list) else array
         sorted_indices = np.argsort(array[:, ncol])[::-1] if reverse else np.argsort(array[:, ncol])
         return array[sorted_indices]
-    raise TypeError(f"Unsupported type '{type(array)}' for sorting.")
+    raise TypeError(f"Unsupported type {type(array)!r} for sorting.")
 
 
 def sort_columns_by_row(array, nrow, reverse=False): 
@@ -295,7 +295,7 @@ def revert_1d_basic(arr, procedure="index"):
     """
     # Parameter validation #
     if procedure not in FLIP_BASIC_OPTIONS:
-        raise ValueError(f"Invalid procedure '{procedure}' for reversing an array. "
+        raise ValueError(f"Invalid procedure {procedure!r} for reversing an array. "
                          f"Choose from: {FLIP_BASIC_OPTIONS}.")
     
     # Flatten the array if N >= 2 (irrespective of having inhomogeneous parts) #
@@ -338,7 +338,7 @@ def flip_array(array, procedure="numpy_default", axis=None):
         The axis to flip the array along. Default is None.
     """
     if procedure not in FLIP_ADVANCED_OPTIONS:
-        raise ValueError(f"Invalid procedure '{procedure}' for flipping an array. "
+        raise ValueError(f"Invalid procedure {procedure!r} for flipping an array. "
                          f"Choose from: {FLIP_ADVANCED_OPTIONS}.")
     
     return ADVANCED_FLIP_DICT[procedure](array, axis=axis)
@@ -390,7 +390,7 @@ def insert_values(x, index, values, axis=None):
         elif isinstance(x, Series):
             x = x.append(Series(values)).sort_index()
         return x
-    raise TypeError(f"Unsupported type '{type(x)}' for insertion.")
+    raise TypeError(f"Unsupported type {type(x)!r} for insertion.")
 
 
 def extend_array(obj, obj2extend, np_axis=None):
@@ -481,7 +481,7 @@ def remove_elements(array, idx2access, axis=None):
     elif isinstance(array, Series):
         array = array.drop(idx2access)
     else:
-        raise TypeError(f"Unsupported type '{type(array)}' for removal.")
+        raise TypeError(f"Unsupported type {type(array)!r} for removal.")
     return array
 
 # Extracting Unique Values #
@@ -583,7 +583,7 @@ def extract_1d_unique_basic(arr, procedure="dict", sort=False, reverse=False):
                          "'reverse' is not allowed to be True.")
     
     if procedure not in PROCEDURE_OPTIONS:
-        raise ValueError(f"Invalid procedure '{procedure}' for extracting unique values. "
+        raise ValueError(f"Invalid procedure {procedure!r} for extracting unique values. "
                          f"Choose from: {PROCEDURE_OPTIONS}.")
     
     # Flatten the array if N >= 2 (irrespective of having inhomogeneous parts) #

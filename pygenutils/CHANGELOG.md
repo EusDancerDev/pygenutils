@@ -4,6 +4,30 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## [18.0.7] - 2026-12-12
+
+### Fixed (18.0.7)
+
+#### **String search** (fixing; 18.0.7)
+
+- **`find_substring_index`:** a list, tuple, or ndarray of strings searched with a list, tuple, or ndarray of substrings is pairwise. Equal lengths still return one character index per pair, including `-1` for a miss. A single substring is still applied to every string. Any other length mismatch raised NumPy's `ValueError: operands could not be broadcast together with shapes ...`. A one-element haystack against several substrings also broadcast by accident. Both cases now raise `ValueError` and name the two lengths. The same rule applies when `advanced_search` is true.
+- **`return_match_str`:** a non-boolean value printed the braces literally, because the message was not an f-string and the argument index was never set. It now reports `Argument 'return_match_str' must be a boolean.`
+- A list or tuple searched with one string still uses exact membership. An ndarray searched with one string still uses a character search and still drops `-1`.
+
+### Changed (18.0.7)
+
+#### **Messages** (changing; 18.0.7)
+
+- Exception and print text that wrapped one interpolated value in quotes now uses `{value!r}`. A plain string prints the same text, and quotes inside the value are escaped. A non-string is shown with `repr`.
+- Touched modules: `arrays_and_lists` (`conversions`, `data_manipulation`, `patterns`), `audio_and_video_manipulation`, `dictionaries.dict_handler`, `number_bases.binary_operations`, `operative_systems.os_operations`, `sets_and_intervals.interval_handler`, `strings.string_handler`, and `time_handling` (`calendar_utils`, `date_and_time_maths`, `date_and_time_utils`, `program_snippet_exec_timers`, `time_formatters`).
+- ffmpeg command strings, and the concat-demuxer line `file '{escaped}'`, are unchanged. Those quotes belong to the external tool. `_escape_path` still uses `shlex.quote`.
+
+#### **Release** (changing; 18.0.7)
+
+- **Version:** release **18.0.7** recorded in **`pyproject.toml`**, **`pygenutils/__init__.py`**, and **`recipe/meta.yaml`**. The conda build number is **0**.
+
+---
+
 ## [18.0.6] - 2026-12-07
 
 ### Changed (18.0.6)

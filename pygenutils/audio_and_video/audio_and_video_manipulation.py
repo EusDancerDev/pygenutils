@@ -76,7 +76,7 @@ def _load_file_list(files):
             with open(files) as file_obj:
                 return file_obj.read().splitlines()
         except OSError as exc:
-            raise ValueError(f"Error reading file '{files}': {exc}") from exc
+            raise ValueError(f"Error reading file {files!r}: {exc}") from exc
 
     raise TypeError(f"Expected list or string, got {type(files)}")
 
@@ -87,7 +87,7 @@ def _validate_files(file_list, list_name):
     """
     for file_path in file_list:
         if not os.path.exists(file_path):
-            raise FileNotFoundError(f"{list_name}: '{file_path}' not found.")
+            raise FileNotFoundError(f"{list_name}: {file_path!r} not found.")
 
 
 def _is_audio_file(file_path):
@@ -107,7 +107,7 @@ def _escape_path(file_path):
 
 def _validate_positive_int_or_none(name, value):
     if value is not None and (not isinstance(value, int) or value < 1):
-        raise ValueError(f"'{name}' must be a positive integer or None.")
+        raise ValueError(f"{name!r} must be a positive integer or None.")
 
 
 def _validate_zero_padding(zero_padding):
@@ -136,7 +136,7 @@ def _validate_codec_options(audio_bitrate_fraction, video_bitrate_fraction,
             "'audio_codec' must be a string. Use 'copy' to stream-copy the audio."
         )
     if preset not in VALID_PRESETS:
-        raise ValueError(f"'preset' must be one of {VALID_PRESETS}, got '{preset}'.")
+        raise ValueError(f"'preset' must be one of {VALID_PRESETS}, got {preset!r}.")
     if not isinstance(overwrite, bool):
         raise ValueError("'overwrite' must be a boolean value.")
 
@@ -547,7 +547,7 @@ def merge_individual_media_files(media_inputs,
     source = (
         f"{len(file_list)} {file_type} files"
         if isinstance(media_inputs, list)
-        else f"files listed in '{media_inputs}'"
+        else f"files listed in {media_inputs!r}"
     )
     _print_media_progress(
         output_path,

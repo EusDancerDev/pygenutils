@@ -90,7 +90,7 @@ def standardise_calendar(obj,
     # Validate extension if save_as_new_obj is True
     if save_as_new_obj and extension is not None:
         if obj_type == "pandas" and extension not in SUPPORTED_FILE_EXTS_PANDAS:
-            raise ValueError(f"Unsupported file extension for pandas objects: '{extension}'. "
+            raise ValueError(f"Unsupported file extension for pandas objects: {extension!r}. "
                            f"Supported extensions are: {SUPPORTED_FILE_EXTS_PANDAS}")
     
     # Handling pandas dataframes #
@@ -166,7 +166,7 @@ def standardise_calendar(obj,
                     frame_dict = {col: current_obj[[time_col, col]] for col in current_obj.columns[1:]}
                     save2excel(saving_file_name, frame_dict, save_index, save_header)
                 else:
-                    raise ValueError(f"Unsupported file extension: '{extension}'")
+                    raise ValueError(f"Unsupported file extension: {extension!r}")
         
         return obj_std_calendar
     
@@ -209,7 +209,7 @@ def standardise_calendar(obj,
             if extension == "nc":
                 obj_std_calendar.to_netcdf(saving_file_name)
             else:
-                raise ValueError(f"Unsupported file extension: '{extension}'")
+                raise ValueError(f"Unsupported file extension: {extension!r}")
         
         return obj_std_calendar
     

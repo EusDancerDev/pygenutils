@@ -56,13 +56,13 @@ def _validate_interval_parameters(left_limit, right_limit, constructor, closed):
     # Validate closed parameter
     valid_closed_options = ["left", "right", "both", "neither"]
     if closed not in valid_closed_options:
-        raise ValueError(f"closed must be one of {valid_closed_options}, got '{closed}'")
+        raise ValueError(f"closed must be one of {valid_closed_options}, got {closed!r}")
     
     # Validate constructor
     if constructor not in INTERVAL_CONSTRUCTOR_OPTIONS:
         all_args = get_caller_args()
         constr_arg_pos = find_substring_index(all_args, "constructor")
-        raise ValueError(f"Unsupported constructor '{constructor}' (position {constr_arg_pos}). "
+        raise ValueError(f"Unsupported constructor {constructor!r} (position {constr_arg_pos}). "
                          f"Choose one from {INTERVAL_CONSTRUCTOR_OPTIONS}.")
 
 
@@ -112,7 +112,7 @@ def define_interval(left_limit, right_limit, constructor="pandas", closed="both"
     #-#-#-#-#-#-#-#-#-#-#-#
     
     if constructor == "intervaltree":
-        print(f"WARNING: intervals constructed using constructor '{constructor}' "
+        print(f"WARNING: intervals constructed using constructor {constructor!r} "
               f"do not include the upper bound.")
         
     try:
@@ -176,12 +176,12 @@ def basic_interval_operator(interval_array,
     operator_arg_pos = find_substring_index(all_args, "operator")
     
     if constructor not in particular_constructor_opts:
-        raise ValueError(f"Unsupported constructor '{constructor}' (position {constr_arg_pos}) "
+        raise ValueError(f"Unsupported constructor {constructor!r} (position {constr_arg_pos}) "
                          "for interval computations."
                          f"Choose one from {particular_constructor_opts}.")
         
     if operator not in INTERVALS_OPERATION_LIST:
-        raise ValueError(f"Invalid operator '{operator}' (position {operator_arg_pos}). "
+        raise ValueError(f"Invalid operator {operator!r} (position {operator_arg_pos}). "
                          f"Supported options are {INTERVALS_OPERATION_LIST}.")
 
     # Handle nested lists by flattening them first

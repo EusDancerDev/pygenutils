@@ -83,9 +83,9 @@ def convert_data_type(obj_data, old_type, new_type, colnames=None, convert_to_li
                 try:
                     data_converted[col] = obj_data[col].astype(new_type)
                 except:
-                    raise TypeError(f"Cannot convert column '{col}' to type '{new_type}'.")
+                    raise TypeError(f"Cannot convert column {col!r} to type {new_type!r}.")
             else:
-                print(f"Column '{col}' data type unchanged.")
+                print(f"Column {col!r} data type unchanged.")
         
         return data_converted
 
@@ -95,7 +95,7 @@ def convert_data_type(obj_data, old_type, new_type, colnames=None, convert_to_li
             try:
                 return obj_data.astype(new_type)
             except:
-                raise TypeError(f"Cannot convert Series to type '{new_type}'.")
+                raise TypeError(f"Cannot convert Series to type {new_type!r}.")
         else:
             print("Series data type unchanged.")
             return obj_data
@@ -112,7 +112,7 @@ def convert_data_type(obj_data, old_type, new_type, colnames=None, convert_to_li
                 try:
                     data_converted = obj_data.astype(new_type)
                 except:
-                    raise TypeError(f"Cannot convert array to type '{new_type}'.")
+                    raise TypeError(f"Cannot convert array to type {new_type!r}.")
                 if convert_to_list:
                     return list(data_converted)
                 return data_converted

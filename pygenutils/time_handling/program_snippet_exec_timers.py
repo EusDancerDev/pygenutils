@@ -45,7 +45,7 @@ def _validate_option(explanation, option, allowed_options):
         If the option is not in the list of allowed options, with a detailed explanation.
     """
     if option not in allowed_options:
-        raise ValueError(f"{explanation} '{option}' not supported for this operation. "
+        raise ValueError(f"{explanation} {option!r} not supported for this operation. "
                          f"Choose one from {allowed_options}.")
 
 def _validate_precision(frac_precision, min_prec=0, max_prec=9):

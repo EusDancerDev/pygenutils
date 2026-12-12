@@ -56,7 +56,7 @@ def _validate_option(explanation, option, allowed_options):
         If the option is not in the list of allowed options, with a detailed explanation.
     """
     if option not in allowed_options:
-        raise ValueError(f"{explanation} '{option}' not supported for this operation. "
+        raise ValueError(f"{explanation} {option!r} not supported for this operation. "
                          f"Choose one from {allowed_options}.")
 
 def _validate_precision(frac_precision, option, min_prec=0, max_prec=9):
@@ -627,7 +627,7 @@ def dt_obj_converter(datetime_obj,
                 kwargs.get("yearfirst"),
             )
         except Exception as err:
-            raise RuntimeError(f"Error during conversion to '{convert_to}': {err}")
+            raise RuntimeError(f"Error during conversion to {convert_to!r}: {err}")
               
     # Date unit factor #
     allowed_factors = list(UNIT_FACTOR_DICT.keys())
@@ -644,7 +644,7 @@ def dt_obj_converter(datetime_obj,
     obj_type = get_type_str(datetime_obj, lowercase=True)    
     
     # Validate here the type to convert to, according the input data type # 
-    _validate_option(f"Object type conversion for object type '{obj_type}' where", 
+    _validate_option(f"Object type conversion for object type {obj_type!r} where", 
                      convert_to, 
                      list(CONVERSION_OPT_DICT[obj_type].keys()))
     
@@ -707,10 +707,10 @@ def _total_dt_unit(datetime_obj, unit, float_class=None, int_class=None):
     try:
         conversion_func = _TOTAL_TIME_UNIT_DICT.get(obj_type)
         if conversion_func is None:
-            raise ValueError(f"Unsupported object type, function '{current_function}': {obj_type}")
+            raise ValueError(f"Unsupported object type, function {current_function!r}: {obj_type}")
         return conversion_func(datetime_obj, unit, float_class, int_class, unit_factor)
     except Exception as err:
-        raise RuntimeError(f"Error in conversion process, function '{current_function}': {err}")
+        raise RuntimeError(f"Error in conversion process, function {current_function!r}: {err}")
         
         
 # Array-like complex data #
@@ -750,7 +750,7 @@ def _total_dt_complex_data(datetime_obj, int_class, unit_factor):
         try:
             return dt_obj_aux.astype(int_class) * unit_factor
         except (ValueError, Exception) as err:
-            raise RuntimeError(f"Error in '{current_function}' function "
+            raise RuntimeError(f"Error in {current_function!r} function "
                                f"for 'Series' type object:\n{err}.")
 
     elif isinstance(datetime_obj, pd.DataFrame):
@@ -762,7 +762,7 @@ def _total_dt_complex_data(datetime_obj, int_class, unit_factor):
                     pass
             return dt_obj_aux
         except Exception as err:
-            raise RuntimeError(f"Error in '{current_function}' function "
+            raise RuntimeError(f"Error in {current_function!r} function "
                                f"for 'DataFrame' type object:\n{err}.")
 
 

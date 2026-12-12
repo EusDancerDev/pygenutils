@@ -172,7 +172,7 @@ def validate_input(obj, expected_type):
     if not isinstance(obj, expected_type):
         obj_type = get_type_str(obj)
         expected_type_str = get_type_str(expected_type)
-        raise TypeError(f"Expected '{expected_type_str}', got '{obj_type}'.")
+        raise TypeError(f"Expected {expected_type_str!r}, got {obj_type!r}.")
 
 
 #--------------------------#

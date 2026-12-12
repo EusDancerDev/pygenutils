@@ -144,7 +144,7 @@ def detect_subarray_in_array(obj, test_obj,
     
     if preferent_adapt_module not in MODULES_ADAPTATION:
         raise ValueError("Invalid module for input object adaptations. "
-                         f"(argument '{param_keys[adapt_module_opt_pos]}'.\n"
+                         f"(argument {param_keys[adapt_module_opt_pos]!r}.\n"
                          f"Options are {MODULES_ADAPTATION}.")
     else:
         obj = OBJ_CONVERSION_OPT_DICT.get(preferent_adapt_module)(obj)

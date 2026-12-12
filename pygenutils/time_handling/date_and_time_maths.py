@@ -64,7 +64,7 @@ def _validate_option(arg_iterable, error_class, error_str):
     err_clas_arg_pos = find_substring_index(param_keys, "error_class")
     
     if error_class not in ERROR_CLASS_LIST:
-        raise KeyError(f"Unsupported error class '{param_keys[err_clas_arg_pos]}'. "
+        raise KeyError(f"Unsupported error class {param_keys[err_clas_arg_pos]!r}. "
                        f"Choose one from {ERROR_CLASS_LIST}.")
     
     option = arg_iterable[0]
@@ -131,11 +131,11 @@ def sum_dt_objects(dt_obj_list,
     obj_list_pos = param_keys.index("dt_obj_list")
     
     if isinstance(dt_obj_list, str):
-        raise TypeError(f"Argument '{param_keys[obj_list_pos]}' "
+        raise TypeError(f"Argument {param_keys[obj_list_pos]!r} "
                         f"(number {obj_list_pos}) must either be a "
                         "list, tuple or numpy.ndarray.")
     elif (isinstance(dt_obj_list, (list, tuple, np.ndarray)) and len(dt_obj_list) < 2):
-        raise ValueError(f"Argument '{param_keys[obj_list_pos]}' "
+        raise ValueError(f"Argument {param_keys[obj_list_pos]!r} "
                          "must contain at least two objects.")
     
     # Handle nested lists by flattening them first
@@ -260,11 +260,11 @@ def dt_average(dt_obj_list,
     obj_list_pos = find_substring_index("dt_obj_list")
     
     if isinstance(dt_obj_list, str):
-        raise TypeError(f"Argument '{param_keys[obj_list_pos]}' "
+        raise TypeError(f"Argument {param_keys[obj_list_pos]!r} "
                         f"(number {obj_list_pos}) must either be a "
                         "list, tuple or numpy.ndarray.")
     elif (isinstance(dt_obj_list, (list, tuple, np.ndarray)) and len(dt_obj_list) < 2):
-        raise ValueError(f"Argument '{param_keys[obj_list_pos]}' "
+        raise ValueError(f"Argument {param_keys[obj_list_pos]!r} "
                          "must contain at least two objects.")
         
     # Output format parameter control #
@@ -328,7 +328,7 @@ def _dt_to_radians(t, convert_to="datetime", time_fmt_str=None):
             obj_type = get_type_str(t)
             convert_to = get_caller_args()[1]
             raise RuntimeError("Error during parse of object type "
-                               f"'{obj_type}' to '{convert_to}': {e}.")
+                               f"{obj_type!r} to {convert_to!r}: {e}.")
     
     seconds_from_midnight = \
     datetime_obj_converter(extract_dt_part(dt_obj), "float")
@@ -452,7 +452,7 @@ def sum_date_objects(date_list,
     date_list_pos = find_substring_index(param_keys, "date_list")
     
     if isinstance(date_list, str):
-        raise TypeError(f"Argument '{param_keys[date_list_pos]}' "
+        raise TypeError(f"Argument {param_keys[date_list_pos]!r} "
                         f"(number {date_list_pos}) must either be a "
                         "list, tuple or numpy.ndarray.")
     elif (isinstance(date_list, (list, tuple, np.ndarray)) and len(date_list) < 2):
@@ -638,7 +638,7 @@ def natural_year(dt_start, dt_end, dt_fmt_str=None,
     param_keys = get_caller_args()
     return_date_arg_pos = find_substring_index(param_keys, "return_date_only")
     if not isinstance(return_date_only, bool):
-        raise TypeError(f"Parameter '{param_keys[return_date_arg_pos]}' "
+        raise TypeError(f"Parameter {param_keys[return_date_arg_pos]!r} "
                         "must be a boolean.")
     
 

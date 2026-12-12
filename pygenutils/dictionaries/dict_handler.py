@@ -56,7 +56,7 @@ def sort_object_of_dictionaries(obj, sort_by="keys", custom_sort_key=None):
         
     # Validate sorting option
     if sort_by not in SORT_BY_OPTIONS:
-        raise ValueError(f"Unsupported sorting option: '{sort_by}'. "
+        raise ValueError(f"Unsupported sorting option: {sort_by!r}. "
                         f"Choose one from {SORT_BY_OPTIONS}")
         
     # Sort dictionaries #

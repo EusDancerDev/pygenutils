@@ -57,8 +57,8 @@ def find_substring_index(string,
         Start index for search. Default is 0.
     end : int, optional
         End index for search. If None, it searches to the end of the string or collection. 
-    return_match_index :  {"lo", "hi", "both"}
-        Defines which match index to return.
+    return_match_index : {"lo", "hi", "both"}
+        Defines which match index to return. Default is "lo".
     return_match_str : bool, optional
         If True, returns the matched substring instead of the index.
     advanced_search : bool, optional
@@ -76,6 +76,13 @@ def find_substring_index(string,
     -------
     int, list, or str
         Returns the index or the matching substring depending on the arguments passed
+
+    Raises
+    ------
+    ValueError
+        If ``return_match_index`` is not one of ``"lo"``, ``"hi"``, or ``"both"``,
+        if ``return_match_str`` is not a boolean, or if a sequence of strings is
+        searched with more than one substring and the two sequences differ in length.
     
     Notes
     -----
@@ -88,13 +95,14 @@ def find_substring_index(string,
     
     param_keys = get_caller_args()
     match_index_pos = param_keys.index("return_match_index")
+    match_str_pos = param_keys.index("return_match_str")
         
     if not (return_match_index in MATCH_INDEX_ACTION_DICT):
-        raise ValueError(f"Invalid '{param_keys[match_index_pos]}' value. "
+        raise ValueError(f"Invalid {param_keys[match_index_pos]!r} value. "
                          f"Choose from {MATCH_INDEX_ACTION_DICT.keys()}.")
         
     if not (isinstance(return_match_str, bool)):
-        raise ValueError("Argument '{param_keys[match_index_str_pos]}' "
+        raise ValueError(f"Argument {param_keys[match_str_pos]!r} "
                          "must be a boolean.")
     
     # Case studies #
@@ -159,6 +167,18 @@ def find_substring_index(string,
             if isinstance(substring, list):
                 if any(isinstance(item, list) for item in substring):
                     substring = flatten_list(substring)
+
+            # Pairwise when the lengths match. A single substring is broadcast
+            # across every string. Any other mismatch has no pairing.
+            n_strings = len(string)
+            n_substrings = len(substring)
+            if n_substrings != 1 and n_strings != n_substrings:
+                string_word = "string" if n_strings == 1 else "strings"
+                substring_word = "substring" if n_substrings == 1 else "substrings"
+                raise ValueError(
+                    "Pairwise search needs equal lengths or a single substring, "
+                    f"got {n_strings} {string_word} and {n_substrings} {substring_word}."
+                )
             
             if not advanced_search:
                 if return_match_index == "lo":
@@ -407,7 +427,7 @@ def obj_path_specs(obj_path, module="os", SPLIT_DELIM=None, parent_levels=1):
     
     # Check if the specified module is valid
     if module not in path_specs_retrieval_modules:
-        raise ValueError(f"Unsupported module '{module}'. "
+        raise ValueError(f"Unsupported module {module!r}. "
                          f"Choose one from {path_specs_retrieval_modules}.")
     
     if parent_levels < 1:
@@ -469,7 +489,7 @@ def get_obj_specs(obj_path, obj_spec_key=None, SPLIT_DELIM=None, parent_levels=1
     osk_arg_pos = param_keys.index("obj_spec_key")
     
     if obj_spec_key not in OBJ_SPECS_KEYLIST:
-        raise ValueError(f"Invalid '{param_keys[osk_arg_pos]}' key. "
+        raise ValueError(f"Invalid {param_keys[osk_arg_pos]!r} key. "
                          f"Choose from {OBJ_SPECS_KEYLIST}.")
         
     # If obj_path is not already a dictionary, get the path specifications
@@ -483,7 +503,7 @@ def get_obj_specs(obj_path, obj_spec_key=None, SPLIT_DELIM=None, parent_levels=1
     # If obj_spec_key is 'name_noext_parts', ensure that SPLIT_DELIM is provided
     if obj_spec_key == OBJ_SPECS_KEYLIST[3] and not SPLIT_DELIM:
         raise ValueError("You must specify a splitting character "
-                         f"if 'obj_spec_key' == '{obj_spec_key}'.")
+                         f"if 'obj_spec_key' == {obj_spec_key!r}.")
     
     # Return the requested path component
     obj_spec = obj_specs_dict.get(obj_spec_key)
@@ -536,7 +556,7 @@ def modify_obj_specs(target_path_obj, obj2modify, new_obj=None, str2add=None):
     obj_specs_keylist_practical = OBJ_SPECS_KEYLIST[:3] + [OBJ_SPECS_KEYLIST[-1]]
     if obj2modify not in obj_specs_keylist_practical:
         raise ValueError("Invalid object name to modify, "
-                         f"argument '{param_keys[obj2ch_arg_pos]}'. "
+                         f"argument {param_keys[obj2ch_arg_pos]!r}. "
                          f"Choose one from {OBJ_SPECS_KEYLIST}.")
     
     # Get path specifications as a dict if input is a path string
@@ -556,8 +576,8 @@ def modify_obj_specs(target_path_obj, obj2modify, new_obj=None, str2add=None):
                 
         else:
             if not isinstance(new_obj, tuple):
-                raise TypeError(f"If modifying '{OBJ_SPECS_KEYLIST[2]}', "
-                                f"'{param_keys[new_obj_arg_pos]}' must be a tuple.")
+                raise TypeError(f"If modifying {OBJ_SPECS_KEYLIST[2]!r}, "
+                                f"{param_keys[new_obj_arg_pos]!r} must be a tuple.")
             else:
                 name_noext = get_obj_specs(target_path_obj, obj2modify)
                 new_obj = substring_replacer(name_noext, new_obj[0], new_obj[1])
@@ -565,11 +585,11 @@ def modify_obj_specs(target_path_obj, obj2modify, new_obj=None, str2add=None):
     else:
         # Handle other cases like 'parent' and 'name'
         if new_obj is None:
-            raise ValueError(f"Ambiguous '{param_keys[obj2ch_arg_pos]}' = '{obj2modify}' "
-                             f"modification with argument '{param_keys[str2add_arg_pos]}' "
+            raise ValueError(f"Ambiguous {param_keys[obj2ch_arg_pos]!r} = {obj2modify!r} "
+                             f"modification with argument {param_keys[str2add_arg_pos]!r} "
                              "being provided.\n"
                              "You must provide the new value "
-                             f"(argument '{param_keys[new_obj_arg_pos]}').")
+                             f"(argument {param_keys[new_obj_arg_pos]!r}).")
     
     # Update the path specifications with the modified part
     obj_specs_dict.update({obj2modify: new_obj})

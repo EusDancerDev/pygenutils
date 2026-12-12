@@ -98,7 +98,7 @@ def run_system_command(command,
     
     # Validate module and class
     if (module, _class) not in COMMAND_HELPERS:
-        raise ValueError(f"Unsupported module-class combo '{module}'-'{_class}'.")
+        raise ValueError(f"Unsupported module-class combo {module!r}-{_class!r}.")
     
     # Get the appropriate helper function
     helper_func = COMMAND_HELPERS.get((module, _class))
@@ -144,7 +144,7 @@ def os_system_helper(command, capture_output):
     # Command and class #
     if not isinstance(command, str):
         obj_type = get_type_str(command)
-        raise TypeError(f"Expected str, not '{obj_type}'.")
+        raise TypeError(f"Expected str, not {obj_type!r}.")
      
     # Output capturing #
     if capture_output:
@@ -185,7 +185,7 @@ def os_popen_helper(command, capture_output):
     # Command and class #
     if not isinstance(command, str):
         obj_type = get_type_str(command)
-        raise TypeError(f"Expected str, not '{obj_type}'.")
+        raise TypeError(f"Expected str, not {obj_type!r}.")
         
     # Output capturing #
     if not capture_output:
