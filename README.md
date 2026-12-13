@@ -221,6 +221,8 @@ The package is organised into several specialised modules:
 - **dictionaries/**: Dictionary operations
   - Dictionary manipulation tools
 
+Current version: **18.0.8**
+
 For detailed version history and changes, please refer to:
 
 - [Changelog](https://github.com/EusDancerDev/pygenutils/blob/main/pygenutils/CHANGELOG.md): comprehensive list of changes for each version

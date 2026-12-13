@@ -4,6 +4,20 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## [18.0.8] - 2026-12-13
+
+### Changed (18.0.8)
+
+#### **Documentation** (changing; 18.0.8)
+
+- **`README.md`:** state release **18.0.8**. The file did not previously name the package version.
+
+#### **Release** (changing; 18.0.8)
+
+- **Version:** release **18.0.8** recorded in **`pyproject.toml`**, **`pygenutils/__init__.py`**, **`recipe/meta.yaml`**, and **`README.md`**. The conda build number is **0**.
+
+---
+
 ## [18.0.7] - 2026-12-12
 
 ### Fixed (18.0.7)
