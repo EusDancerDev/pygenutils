@@ -221,7 +221,7 @@ The package is organised into several specialised modules:
 - **dictionaries/**: Dictionary operations
   - Dictionary manipulation tools
 
-Current version: **18.0.8**
+Current version: **18.0.9**
 
 For detailed version history and changes, please refer to:
 

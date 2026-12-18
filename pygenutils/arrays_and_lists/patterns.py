@@ -5,9 +5,15 @@
 # Import modules #
 #----------------#
 
-import itertools as it
-import more_itertools as mit
+# Standard library #
+#------------------#
 
+import itertools as it
+
+# Third-party #
+#-------------#
+
+import more_itertools as mit
 import numpy as np
 from pandas import Series
 

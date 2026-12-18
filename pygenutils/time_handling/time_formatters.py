@@ -5,11 +5,15 @@
 # Import modules #
 #----------------#
 
-# Standard modules #
+# Standard library #
+#------------------#
+
 import time
 from datetime import datetime, timedelta
 
-# Third-party modules #
+# Third-party #
+#-------------#
+
 import numpy as np
 import pandas as pd
 from dateutil.parser import parse
@@ -480,6 +484,8 @@ def _format_arbitrary_dt(floated_time, frac_precision):
         
     Notes
     -----
+    Days, hours, and minutes are whole numbers. Seconds keep a fractional
+    part, including values such as ``0.0``.
     Negative times or hours over 24 represent seconds matching 
     the next day's midnight. If so, set the hour to zero instead of 24.
     """
@@ -487,6 +493,11 @@ def _format_arbitrary_dt(floated_time, frac_precision):
     # Compute time components #
     days, hours = divmod(floated_time // 3600, 24)
     minutes, seconds = divmod(floated_time % 3600, 60)
+
+    # Float divmod yields floats. Days, hours, and minutes are whole units.
+    days = int(days)
+    hours = int(hours)
+    minutes = int(minutes)
     
     # Maintain precisions higher than 6 in the upper bound.
     # None keeps the seconds value as calculated.

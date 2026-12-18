@@ -4,6 +4,28 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## [18.0.9] - 2026-12-18
+
+### Fixed (18.0.9)
+
+#### **Time handling** (fixing; 18.0.9)
+
+- **`_format_arbitrary_dt`:** days, hours, and minutes in an arbitrary elapsed-time string are whole numbers. `program_exec_timer("stop")` prints that string. Seconds stay a float, including values such as `0.0`. Float `divmod` had left every component as a float, so a whole hour printed as `1.0`.
+
+### Changed (18.0.9)
+
+#### **Imports** (changing; 18.0.9)
+
+- **`maths.py`, `patterns.py`, `date_and_time_maths.py`, and `time_formatters.py`:** import blocks use the headings **Standard library** and **Third-party**.
+- **`patterns.py`:** `more_itertools` sits under the third-party heading.
+- **`maths.py`:** the third-party block imports `numpy` and `pandas`, next to `from numpy import array`.
+
+#### **Release** (changing; 18.0.9)
+
+- **Version:** release **18.0.9** recorded in **`pyproject.toml`**, **`pygenutils/__init__.py`**, **`recipe/meta.yaml`**, and **`README.md`**. The conda build number is **0**.
+
+---
+
 ## [18.0.8] - 2026-12-13
 
 ### Changed (18.0.8)

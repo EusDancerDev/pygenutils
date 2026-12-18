@@ -5,7 +5,16 @@
 # Import modules #
 #----------------#
 
+# Standard library #
+#------------------#
+
 import itertools as it
+
+# Third-party #
+#-------------#
+
+import numpy as np
+import pandas as pd
 from numpy import array
 
 #------------------------#

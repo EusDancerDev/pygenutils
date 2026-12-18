@@ -11,7 +11,14 @@ Pandas, Numpy date and date/time objects.
 # Import modules #
 #----------------#
 
+# Standard library #
+#------------------#
+
 import datetime
+
+# Third-party #
+#-------------#
+
 import numpy as np
 import pandas as pd
 
