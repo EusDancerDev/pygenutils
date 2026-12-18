@@ -4,6 +4,28 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## [18.1.0] - 2026-12-18
+
+### Added (18.1.0)
+
+#### **Audio and video** (adding; 18.1.0)
+
+- **`pair_media_passes`:** match audio and video paths that share a stem. The stem is the file name before `_<delimiter>.`. The default delimiters are `audio` and `video`. The first video for a stem is kept, and each audio stem is paired at most once. The output path sits beside the audio file and keeps the video extension: `Tema_02/name_audio.m4a` plus `name_video.mp4` becomes `Tema_02/name.mp4`. The return value is paired audio, paired video, output paths, unpaired audio, and unpaired video. The function does not search a directory and does not know a course. A non-list raises `TypeError`. An empty delimiter, or a delimiter that is not a string, raises `ValueError`.
+- **`merge_media_files`:** unchanged. It still joins the audio path at each index with the video path at that same index. Callers that already build those lists keep working.
+
+### Changed (18.1.0)
+
+#### **Audio and video** (changing; 18.1.0)
+
+- **`_print_media_progress`:** a merge or a trim starts as its own card. A blank line comes first, then a row of `=` above `OUTPUT FILE` and the same row below it. The counter stays underlined. The detail lines stay with the operation: audio and video paths, the concat source, or the cut input and times. `Saved`, `FILE NAME`, and format-table names are not printed here.
+- **`merge_audio_and_video`:** `main()` still searches the working directory for `_audio.mp3` and `_video.mp4`. It then calls `pair_media_passes`, so the two search results do not have to come back in the same order. The old output name, built by splitting the audio path on the word `audio`, is gone. Unpaired paths are printed. When nothing pairs, the script prints `No audio/video pairs to merge.` and does not call `merge_media_files`. The elapsed-time report still prints.
+
+#### **Release** (changing; 18.1.0)
+
+- **Version:** release **18.1.0** recorded in **`pyproject.toml`**, **`pygenutils/__init__.py`**, **`recipe/meta.yaml`**, and **`README.md`**. The conda build number is **0**. This is a minor bump: `pair_media_passes` is new public functionality, and existing `merge_media_files` callers stay compatible.
+
+---
+
 ## [18.0.9] - 2026-12-18
 
 ### Fixed (18.0.9)

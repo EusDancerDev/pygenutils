@@ -333,13 +333,38 @@ def _raise_if_failures(action, failures):
         raise RuntimeError(f"Failed to {action}:\n{details}")
 
 
+def _pass_stem(file_path, delimiter):
+    """Return the stem of a ``name_<delimiter>.<ext>`` file, or None."""
+    base_name = os.path.basename(file_path)
+    marker = f"_{delimiter}."
+    if marker not in base_name:
+        return None
+    return base_name.split(marker)[0]
+
+
+def _require_delimiter(name, delimiter):
+    """A delimiter is the label between the stem and the extension."""
+    if not isinstance(delimiter, str) or delimiter == "":
+        raise ValueError(f"{name!r} must be a non-empty string, got {delimiter!r}.")
+
+
 def _print_media_progress(output_file, counter_template, counter_args, detail_template, detail_args):
-    """Print the output path, an underlined counter, then the operation's fields."""
+    """
+    Print one operation as its own card.
+
+    A blank line comes first, then a row of ``=`` above ``OUTPUT FILE`` and
+    the same row below it. The counter stays underlined. The detail lines
+    are whatever the caller passed.
+    """
     output_line = format_string("OUTPUT FILE = {}", output_file)
+    output_rule = "=" * len(output_line)
     counter_line = format_string(counter_template, counter_args)
     detail = format_string(detail_template, detail_args)
     print(
-        string_underliner(output_line, "="),
+        "",
+        output_rule,
+        output_line,
+        output_rule,
         string_underliner(counter_line, "="),
         detail,
         sep="\n",
@@ -348,6 +373,85 @@ def _print_media_progress(output_file, counter_template, counter_args, detail_te
 
 # Main functions #
 #----------------#
+
+def pair_media_passes(audio_files,
+                      video_files,
+                      audio_delimiter="audio",
+                      video_delimiter="video"):
+    """
+    Match audio and video paths that share a stem.
+
+    A stem is the file name before ``_<delimiter>.``. The first video for a
+    stem is kept. Each audio stem is paired at most once. The output path
+    sits beside the audio file and keeps the video extension:
+    ``Tema_02/name_audio.m4a`` plus ``name_video.mp4`` becomes
+    ``Tema_02/name.mp4``. This function does not search a directory.
+
+    Parameters
+    ----------
+    audio_files : list[str]
+        Paths whose names use ``_<audio_delimiter>.``.
+    video_files : list[str]
+        Paths whose names use ``_<video_delimiter>.``.
+    audio_delimiter : str, optional
+        Label between the stem and the extension. Defaults to ``"audio"``.
+    video_delimiter : str, optional
+        Label between the stem and the extension. Defaults to ``"video"``.
+
+    Returns
+    -------
+    tuple[list[str], list[str], list[str], list[str], list[str]]
+        Paired audio, paired video, output paths, unpaired audio, and
+        unpaired video.
+
+    Raises
+    ------
+    TypeError
+        If either path argument is not a list.
+    ValueError
+        If a delimiter is empty or not a string.
+    """
+    if not isinstance(audio_files, list) or not isinstance(video_files, list):
+        raise TypeError("audio_files and video_files must be lists of paths.")
+    _require_delimiter("audio_delimiter", audio_delimiter)
+    _require_delimiter("video_delimiter", video_delimiter)
+
+    video_by_stem = {}
+    for video_file in video_files:
+        stem = _pass_stem(video_file, video_delimiter)
+        if stem is not None and stem not in video_by_stem:
+            video_by_stem[stem] = video_file
+
+    audio_list = []
+    video_list = []
+    output_list = []
+    used_stems = set()
+    for audio_file in audio_files:
+        stem = _pass_stem(audio_file, audio_delimiter)
+        if stem is None or stem in used_stems:
+            continue
+        video_file = video_by_stem.get(stem)
+        if video_file is None:
+            continue
+        used_stems.add(stem)
+        video_extension = os.path.splitext(video_file)[1].lstrip(".") or "mp4"
+        audio_list.append(audio_file)
+        video_list.append(video_file)
+        output_list.append(os.path.join(
+            os.path.dirname(audio_file),
+            f"{stem}.{video_extension}",
+        ))
+
+    unpaired_audio = [
+        path for path in audio_files
+        if _pass_stem(path, audio_delimiter) not in used_stems
+    ]
+    unpaired_video = [
+        path for path in video_files
+        if _pass_stem(path, video_delimiter) not in used_stems
+    ]
+    return audio_list, video_list, output_list, unpaired_audio, unpaired_video
+
 
 def merge_media_files(audio_files,
                       video_files,
